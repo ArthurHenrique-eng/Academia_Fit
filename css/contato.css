@@ -1,0 +1,362 @@
+/* ============================================
+   ACADEMIAFIT — contato.css
+   ============================================ */
+
+/* ============ HERO ============ */
+.contato-hero {
+  position: relative;
+  padding: 160px 0 64px;
+  overflow: hidden;
+}
+
+.contato-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 87, 34, 0.18), transparent 55%),
+    radial-gradient(ellipse at 90% 40%, rgba(217, 43, 43, 0.14), transparent 55%),
+    var(--bg);
+}
+
+.contato-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+}
+
+.contato-title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 56px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.contato-sub {
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+.contato-section {
+  padding-top: 0;
+}
+
+/* ============ LAYOUT PRINCIPAL ============ */
+.contato-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ============ CANAIS ============ */
+.contato-canais {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.canal-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+a.canal-card:hover {
+  border-color: rgba(255, 87, 34, 0.4);
+  transform: translateY(-2px);
+}
+.canal-card-static {
+  cursor: default;
+}
+
+.canal-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.canal-titulo {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+
+.canal-valor {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.canal-social {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+.canal-social-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 12px;
+}
+.canal-social-links {
+  display: flex;
+  gap: 12px;
+}
+.canal-social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  font-size: 16px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.canal-social-links a:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ============ FORMULÁRIO ============ */
+.contato-form-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+}
+
+.contato-form-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.form-row {
+  margin-bottom: 20px;
+}
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  width: 100%;
+}
+textarea { resize: vertical; }
+input::placeholder,
+textarea::placeholder { color: var(--text-dim); }
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b3a49c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.form-error {
+  font-size: 12px;
+  color: var(--accent-2);
+  min-height: 16px;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ============ SUCCESS STATE ============ */
+.contato-success {
+  display: none;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 56px 40px;
+}
+.contato-success.is-visible {
+  display: block;
+  animation: contatoSuccessIn 0.3s ease;
+}
+
+@keyframes contatoSuccessIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.contato-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.contato-success h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.contato-success p {
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* ============ UNIDADES ============ */
+.unidades-contato-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.unidade-contato-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+.unidade-contato-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.unidade-contato-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ============ FAQ ============ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 20px 24px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.faq-caret {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--text-dim);
+  transition: transform 0.2s ease;
+}
+.faq-question[aria-expanded="true"] .faq-caret {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+.faq-answer p {
+  padding: 0 24px 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.faq-answer a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+  .contato-layout {
+    grid-template-columns: 1fr;
+  }
+  .unidades-contato-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .contato-form-wrapper {
+    padding: 26px 20px;
+  }
+  .unidades-contato-grid {
+    grid-template-columns: 1fr;
+  }
+  .faq-question {
+    padding: 16px 18px;
+    font-size: 14px;
+  }
+  .faq-answer p {
+    padding: 0 18px 16px;
+  }
+}

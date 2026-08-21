@@ -1,0 +1,275 @@
+/* ============================================
+   ACADEMIAFIT — personal.css
+   ============================================ */
+
+/* ============ HERO ============ */
+.personal-hero {
+  position: relative;
+  padding: 160px 0 64px;
+  overflow: hidden;
+}
+
+.personal-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 87, 34, 0.18), transparent 55%),
+    radial-gradient(ellipse at 90% 40%, rgba(217, 43, 43, 0.14), transparent 55%),
+    var(--bg);
+}
+
+.personal-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.personal-title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 56px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.personal-sub {
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+.personal-section {
+  padding-top: 0;
+}
+
+/* ============ GRID DE PERSONAIS ============ */
+.personals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.personal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.personal-card:hover {
+  border-color: rgba(255, 87, 34, 0.4);
+  transform: translateY(-4px);
+}
+
+.personal-header {
+  text-align: center;
+  padding: 32px 20px 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 87, 34, 0.16), transparent 65%),
+    var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.personal-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 2em;
+  margin-bottom: 14px;
+}
+
+.personal-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+.personal-specialty {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.personal-body {
+  padding: 24px;
+}
+
+.personal-info {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.personal-info strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.personal-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+.stars {
+  color: var(--accent);
+  font-size: 1.1em;
+  letter-spacing: 1px;
+}
+
+/* ============ MODAL ============ */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(14, 11, 10, 0.78);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal.is-open {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.modal-close:hover { color: var(--text); }
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.modal-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.modal-success {
+  text-align: center;
+  padding: 20px 0;
+}
+.modal-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+.modal-success h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.modal-success p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ============ FORM (reaproveita padrões do site) ============ */
+.modal .form-row {
+  margin-bottom: 18px;
+}
+.modal .form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.modal .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.modal label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.modal input,
+.modal select,
+.modal textarea {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  width: 100%;
+}
+.modal textarea {
+  resize: vertical;
+}
+.modal input:focus,
+.modal select:focus,
+.modal textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.modal select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b3a49c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 600px) {
+  .personals-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .modal-content {
+    padding: 26px 20px;
+  }
+}

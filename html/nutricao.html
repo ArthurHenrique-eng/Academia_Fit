@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrição — AcademiaFit</title>
+  <meta name="description" content="Dicas de alimentação saudável, calculadora de IMC e benefícios exclusivos de nutrição na AcademiaFit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/nutricao.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+        <a href="/html/index.html">Alunos</a>
+
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger" id="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Mais <span class="nav-dropdown-caret">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-dropdown-menu">
+            <a href="/html/produtos.html">Produtos</a>
+            <a href="/html/personal.html">Personal Trainer</a>
+            <a href="/html/nutricao.html">Nutrição | Beneficios</a>
+            <a href="/html/trabalhe-conosco.html">Trabalhe Conosco</a>
+            <a href="/html/contato.html">Contato</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/html/matricula.html" class="btn btn-primary btn-sm">Matricule-se</a>
+        <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="nutricao-hero">
+    <div class="nutricao-hero-bg" aria-hidden="true"></div>
+    <div class="container nutricao-hero-inner">
+      <p class="eyebrow">Nutrição</p>
+      <h1 class="nutricao-title">O treino é metade.<br><span class="text-accent">O prato é o resto.</span></h1>
+      <p class="nutricao-sub">Dicas de alimentação, calculadora de IMC e benefícios exclusivos pra você render mais dentro e fora da academia.</p>
+    </div>
+  </section>
+
+  <!-- DICAS DE ALIMENTAÇÃO -->
+  <section class="section" id="dicas">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Dicas</p>
+        <h2 class="section-title">Alimentação saudável no dia a dia</h2>
+        <p class="section-sub">Uma rotina equilibrada começa com escolhas conscientes. Nada de dieta radical — só ajustes que funcionam.</p>
+      </div>
+
+      <ul class="tips-grid">
+        <li class="tip-card">
+          <span class="tip-icon">🥦</span>
+          <p>Coma mais frutas e verduras coloridas, variando os tipos para receber diferentes nutrientes.</p>
+        </li>
+        <li class="tip-card">
+          <span class="tip-icon">🌾</span>
+          <p>Prefira grãos integrais como arroz integral, quinoa e aveia em vez de produtos refinados.</p>
+        </li>
+        <li class="tip-card">
+          <span class="tip-icon">🍗</span>
+          <p>Inclua proteínas magras: frango, peixe, ovos, feijão e lentilha ajudam na recuperação muscular.</p>
+        </li>
+        <li class="tip-card">
+          <span class="tip-icon">💧</span>
+          <p>Hidrate-se bem com água ao longo do dia e limite bebidas açucaradas.</p>
+        </li>
+        <li class="tip-card">
+          <span class="tip-icon">🍳</span>
+          <p>Evite frituras e alimentos ultraprocessados; opte por cozinhar em casa sempre que possível.</p>
+        </li>
+        <li class="tip-card">
+          <span class="tip-icon">⏰</span>
+          <p>Faça refeições regulares e controle o tamanho das porções para manter energia e foco.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CALCULADORA DE IMC -->
+  <section class="section section-alt" id="imc">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Calculadora</p>
+        <h2 class="section-title">Calcule seu IMC</h2>
+        <p class="section-sub">Descubra seu índice de massa corporal e receba uma orientação básica sobre sua composição corporal.</p>
+      </div>
+
+      <div class="imc-layout">
+        <form class="imc-calculator" id="imc-form" novalidate>
+          <div class="form-field">
+            <label for="peso">Peso (kg)</label>
+            <input type="number" id="peso" name="peso" min="30" max="300" step="0.1" placeholder="Ex: 70">
+            <span class="form-error" data-error-for="peso"></span>
+          </div>
+          <div class="form-field">
+            <label for="altura">Altura (cm)</label>
+            <input type="number" id="altura" name="altura" min="100" max="250" step="0.1" placeholder="Ex: 175">
+            <span class="form-error" data-error-for="altura"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Calcular IMC</button>
+        </form>
+
+        <div class="imc-result" id="imc-result">
+          <p class="imc-result-placeholder" id="imc-placeholder">Preencha peso e altura e clique em calcular para ver seu resultado.</p>
+
+          <div class="imc-result-content" id="imc-content" hidden>
+            <span class="imc-value" id="imc-value">0.0</span>
+            <span class="imc-classification" id="imc-classification">—</span>
+            <div class="imc-scale" id="imc-scale">
+              <span class="imc-scale-marker" id="imc-marker"></span>
+            </div>
+            <div class="imc-scale-labels">
+              <span>Abaixo do peso</span>
+              <span>Normal</span>
+              <span>Sobrepeso</span>
+              <span>Obesidade</span>
+            </div>
+            <p class="imc-note">Esse valor é apenas uma referência geral. Pra uma avaliação completa, converse com o nutricionista da sua unidade.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT COM NUTRICIONISTA (EXCLUSIVO PRO) -->
+  <section class="section section-alt" id="chat-nutricionista">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Exclusivo Pro</p>
+        <h2 class="section-title">Fale com um nutricionista</h2>
+        <p class="section-sub">Tire dúvidas direto com nossa equipe de nutrição pelo chat. Disponível pra quem tem o plano Pro.</p>
+      </div>
+
+      <div class="nutri-chat-wrapper">
+
+        <!-- ESTADO BLOQUEADO (padrão) -->
+        <div class="nutri-chat-locked" id="nutri-chat-locked">
+          <span class="nutri-chat-lock-icon">🔒</span>
+          <h3>Esse chat é exclusivo do plano Pro</h3>
+          <p>Assine o plano Pro e converse em tempo real com um nutricionista pra ajustar sua dieta, tirar dúvidas e receber orientação personalizada.</p>
+          <div class="nutri-chat-locked-actions">
+            <a href="/html/matricula.html" class="btn btn-primary btn-lg">Assinar plano Pro</a>
+          </div>
+        </div>
+
+        <!-- ESTADO DESBLOQUEADO (chat) -->
+        <div class="nutri-chat" id="nutri-chat" hidden>
+          <div class="nutri-chat-header">
+            <span class="nutri-chat-avatar">🩺</span>
+            <div>
+              <p class="nutri-chat-name">Nutricionista AcademiaFit</p>
+              <p class="nutri-chat-status">Online agora</p>
+            </div>
+          </div>
+
+          <div class="nutri-chat-messages" id="nutri-chat-messages">
+            <div class="nutri-msg nutri-msg-received">
+              Oi! Tudo bem? Sou nutricionista aqui da AcademiaFit. Me conta, no que posso te ajudar hoje?
+            </div>
+          </div>
+
+          <form class="nutri-chat-input-row" id="nutri-chat-form">
+            <input type="text" id="nutri-chat-input" placeholder="Digite sua mensagem..." autocomplete="off" required>
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="section" id="beneficios">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Benefícios</p>
+        <h2 class="section-title">Vá além do treino</h2>
+        <p class="section-sub">Ao cuidar da sua alimentação, você conquista mais energia, melhor desempenho e resultados duradouros.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="benefit-icon">📋</span>
+          <h3>Plano alimentar personalizado</h3>
+          <p>Receba um plano de refeições pensado para seus objetivos e rotina.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">🩺</span>
+          <h3>Suporte com nutricionista</h3>
+          <p>Tenha orientação profissional para tirar dúvidas e ajustar sua dieta.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">📚</span>
+          <h3>Conteúdos exclusivos</h3>
+          <p>Acesse dicas, receitas e sugestões para tornar sua alimentação mais saudável.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">🚀</span>
+          <h3>Resultados mais rápidos</h3>
+          <p>Uma alimentação adequada potencializa seus treinos e ajuda a manter o foco.</p>
+        </div>
+      </div>
+
+      <div class="beneficios-cta">
+        <p>Esses benefícios já estão inclusos no plano <strong>Pro</strong>.</p>
+        <a href="/html/matricula.html" class="btn btn-primary btn-lg">Quero esse plano</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </div>
+      <p class="footer-copy">&copy; 2026 AcademiaFit. Todos os direitos reservados.</p>
+      <div class="footer-links">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/nutricao.js"></script>
+</body>
+</html>

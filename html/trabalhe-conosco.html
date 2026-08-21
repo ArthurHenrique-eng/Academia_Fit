@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabalhe Conosco — AcademiaFit</title>
+  <meta name="description" content="Vagas abertas na AcademiaFit: personal trainer, recepção, limpeza, administrativo e mais.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/trabalhe-conosco.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+        <a href="/html/index.html">Alunos</a>
+
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger" id="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Mais <span class="nav-dropdown-caret">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-dropdown-menu">
+            <a href="/html/produtos.html">Produtos</a>
+            <a href="/html/personal.html">Personal Trainer</a>
+            <a href="/html/nutricao.html">Nutrição | Beneficios</a>
+            <a href="/html/trabalhe-conosco.html">Trabalhe Conosco</a>
+            <a href="/html/contato.html">Contato</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/html/matricula.html" class="btn btn-primary btn-sm">Matricule-se</a>
+        <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="vagas-hero">
+    <div class="vagas-hero-bg" aria-hidden="true"></div>
+    <div class="container vagas-hero-inner">
+      <p class="eyebrow">Trabalhe Conosco</p>
+      <h1 class="vagas-title">Faça parte do <span class="text-accent">time</span>.</h1>
+      <p class="vagas-sub">Toda academia é feita de gente que se importa. Se você quer construir isso com a gente, olha as vagas abertas.</p>
+    </div>
+  </section>
+
+  <!-- FILTROS -->
+  <section class="section vagas-section">
+    <div class="container">
+
+      <div class="filter-bar">
+        <button class="filter-btn is-active" data-filter="todos">Todas as áreas</button>
+        <button class="filter-btn" data-filter="treino">🏋️ Treino</button>
+        <button class="filter-btn" data-filter="atendimento">🙋 Atendimento</button>
+        <button class="filter-btn" data-filter="operacional">🧹 Operacional</button>
+        <button class="filter-btn" data-filter="administrativo">🗂️ Administrativo</button>
+        <button class="filter-btn" data-filter="saude">🩺 Saúde</button>
+      </div>
+
+      <div class="vagas-grid" id="vagas-grid">
+
+        <article class="vaga-card" data-area="treino">
+          <p class="vaga-area">Treino</p>
+          <h3 class="vaga-titulo">Personal Trainer</h3>
+          <p class="vaga-desc">Monta e acompanha treinos personalizados, orienta alunos na execução dos exercícios e ajuda a alcançar metas com segurança.</p>
+          <ul class="vaga-info">
+            <li>📍 Todas as unidades</li>
+            <li>🕒 Meio período ou integral</li>
+            <li>🎓 CREF ativo obrigatório</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Personal Trainer">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="treino">
+          <p class="vaga-area">Treino</p>
+          <h3 class="vaga-titulo">Instrutor de Musculação</h3>
+          <p class="vaga-desc">Acompanha o piso de musculação, corrige postura e execução, e dá suporte aos alunos durante o treino livre.</p>
+          <ul class="vaga-info">
+            <li>📍 Contagem e Betim</li>
+            <li>🕒 Escalas de 6h</li>
+            <li>🎓 Educação Física (cursando ou formado)</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Instrutor de Musculação">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="treino">
+          <p class="vaga-area">Treino</p>
+          <h3 class="vaga-titulo">Instrutor de Aulas Coletivas</h3>
+          <p class="vaga-desc">Ministra aulas de spinning, jump, funcional e afins, mantendo o ritmo e a energia da turma em alta.</p>
+          <ul class="vaga-info">
+            <li>📍 BH Savassi e BH Pampulha</li>
+            <li>🕒 Horários fixos por aula</li>
+            <li>🎓 Certificação na modalidade</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Instrutor de Aulas Coletivas">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="saude">
+          <p class="vaga-area">Saúde</p>
+          <h3 class="vaga-titulo">Nutricionista</h3>
+          <p class="vaga-desc">Atende alunos do plano Pro, monta planos alimentares e dá suporte pelo chat de nutrição da plataforma.</p>
+          <ul class="vaga-info">
+            <li>📍 Remoto + plantão presencial</li>
+            <li>🕒 Meio período</li>
+            <li>🎓 CRN ativo obrigatório</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Nutricionista">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="atendimento">
+          <p class="vaga-area">Atendimento</p>
+          <h3 class="vaga-titulo">Recepcionista</h3>
+          <p class="vaga-desc">Recebe alunos e visitantes, controla acessos, tira dúvidas sobre planos e apoia o dia a dia da unidade.</p>
+          <ul class="vaga-info">
+            <li>📍 Todas as unidades</li>
+            <li>🕒 Escalas manhã/tarde/noite</li>
+            <li>🎓 Ensino médio completo</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Recepcionista">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="atendimento">
+          <p class="vaga-area">Atendimento</p>
+          <h3 class="vaga-titulo">Consultor de Vendas</h3>
+          <p class="vaga-desc">Apresenta os planos pra novos visitantes, conduz visitas guiadas e fecha matrículas.</p>
+          <ul class="vaga-info">
+            <li>📍 Todas as unidades</li>
+            <li>🕒 Integral</li>
+            <li>🎓 Experiência com vendas é um diferencial</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Consultor de Vendas">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="operacional">
+          <p class="vaga-area">Operacional</p>
+          <h3 class="vaga-titulo">Auxiliar de Limpeza</h3>
+          <p class="vaga-desc">Mantém vestiários, piso de treino e áreas comuns sempre limpos e organizados ao longo do dia.</p>
+          <ul class="vaga-info">
+            <li>📍 Todas as unidades</li>
+            <li>🕒 Escalas manhã/tarde</li>
+            <li>🎓 Não exige experiência prévia</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Auxiliar de Limpeza">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="operacional">
+          <p class="vaga-area">Operacional</p>
+          <h3 class="vaga-titulo">Técnico de Manutenção</h3>
+          <p class="vaga-desc">Faz manutenção preventiva e corretiva dos equipamentos de musculação e da estrutura da unidade.</p>
+          <ul class="vaga-info">
+            <li>📍 Região metropolitana de BH</li>
+            <li>🕒 Integral, com deslocamento entre unidades</li>
+            <li>🎓 Experiência com equipamentos mecânicos</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Técnico de Manutenção">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="administrativo">
+          <p class="vaga-area">Administrativo</p>
+          <h3 class="vaga-titulo">Gerente de Unidade</h3>
+          <p class="vaga-desc">Responde pelos resultados da unidade, lidera a equipe local e garante a experiência do aluno de ponta a ponta.</p>
+          <ul class="vaga-info">
+            <li>📍 A definir conforme abertura</li>
+            <li>🕒 Integral</li>
+            <li>🎓 Experiência prévia em gestão</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Gerente de Unidade">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="administrativo">
+          <p class="vaga-area">Administrativo</p>
+          <h3 class="vaga-titulo">Analista Financeiro</h3>
+          <p class="vaga-desc">Cuida do fluxo de caixa, cobranças e relatórios financeiros de todas as unidades da rede.</p>
+          <ul class="vaga-info">
+            <li>📍 Sede administrativa</li>
+            <li>🕒 Integral</li>
+            <li>🎓 Formação em Administração, Contábeis ou afins</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Analista Financeiro">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="administrativo">
+          <p class="vaga-area">Administrativo</p>
+          <h3 class="vaga-titulo">Analista de Marketing</h3>
+          <p class="vaga-desc">Cuida das redes sociais, campanhas locais e ações pra atrair e reter alunos nas unidades.</p>
+          <ul class="vaga-info">
+            <li>📍 Sede administrativa (híbrido)</li>
+            <li>🕒 Integral</li>
+            <li>🎓 Formação em Marketing, Publicidade ou afins</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Analista de Marketing">Candidatar-se</button>
+        </article>
+
+        <article class="vaga-card" data-area="atendimento">
+          <p class="vaga-area">Atendimento</p>
+          <h3 class="vaga-titulo">Estagiário de Suporte ao Aluno</h3>
+          <p class="vaga-desc">Apoia o time de atendimento, responde dúvidas simples e ajuda a organizar o fluxo de matrículas.</p>
+          <ul class="vaga-info">
+            <li>📍 Todas as unidades</li>
+            <li>🕒 Meio período</li>
+            <li>🎓 Cursando ensino superior</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-modal data-vaga="Estagiário de Suporte ao Aluno">Candidatar-se</button>
+        </article>
+
+      </div>
+
+      <p class="vagas-empty" id="vagas-empty" hidden>Nenhuma vaga encontrada nessa área no momento.</p>
+
+    </div>
+  </section>
+
+  <!-- BANCO DE TALENTOS -->
+  <section class="section section-alt" id="banco-talentos">
+    <div class="container banco-talentos-inner">
+      <p class="eyebrow">Não achou sua vaga?</p>
+      <h2 class="section-title">Entra pro nosso banco de talentos</h2>
+      <p class="section-sub">Deixa seu currículo com a gente. Quando abrir uma vaga com o seu perfil, você é um dos primeiros a saber.</p>
+      <button class="btn btn-primary btn-lg" data-open-modal data-vaga="Banco de talentos">Cadastrar currículo</button>
+    </div>
+  </section>
+
+  <!-- MODAL DE CANDIDATURA -->
+  <div class="modal" id="vaga-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">&times;</button>
+      <h2 class="modal-title">Candidatar-se</h2>
+      <p class="modal-subtitle" id="modal-vaga-label"></p>
+
+      <form id="vaga-form" novalidate>
+        <input type="hidden" id="vaga-nome" name="vagaNome">
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" required>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-field">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(31) 90000-0000" inputmode="numeric" maxlength="15" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="unidade-interesse">Unidade de interesse</label>
+            <select id="unidade-interesse" name="unidadeInteresse" required>
+              <option value="" disabled selected>Selecione</option>
+              <option value="contagem-centro">AcademiaFit Contagem Centro</option>
+              <option value="eldorado">AcademiaFit Eldorado</option>
+              <option value="ressaca">AcademiaFit Ressaca</option>
+              <option value="betim-centro">AcademiaFit Betim Centro</option>
+              <option value="bh-savassi">AcademiaFit BH Savassi</option>
+              <option value="bh-pampulha">AcademiaFit BH Pampulha</option>
+              <option value="sede">Sede administrativa</option>
+              <option value="qualquer">Qualquer unidade</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="curriculo-link">Link do currículo (Drive, LinkedIn, etc.)</label>
+            <input type="url" id="curriculo-link" name="curriculoLink" placeholder="https://...">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="mensagem">Conte um pouco sobre você</label>
+            <textarea id="mensagem" name="mensagem" rows="4" placeholder="Experiência, disponibilidade, o que te motiva a trabalhar com a gente..." required></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Enviar candidatura</button>
+      </form>
+
+      <div class="modal-success" id="modal-success" hidden>
+        <span class="modal-success-icon">✓</span>
+        <h3>Candidatura enviada!</h3>
+        <p id="modal-success-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </div>
+      <p class="footer-copy">&copy; 2026 AcademiaFit. Todos os direitos reservados.</p>
+      <div class="footer-links">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/trabalhe-conosco.js"></script>
+</body>
+</html>

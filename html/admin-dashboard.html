@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin — AcademiaFit</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-primary btn-sm" id="logout-btn">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="dashboard-section">
+    <div class="container">
+
+      <div id="loading-state" class="empty-state">Carregando painel...</div>
+      <div id="unauthorized-state" class="empty-state" hidden>
+        Você precisa <a href="/html/admin-login.html" style="color:var(--accent); font-weight:700;">entrar como administrador</a> pra ver esta página.
+      </div>
+
+      <!-- VISÃO 1: LISTA DE ALUNOS -->
+      <div id="lista-view" hidden>
+        <div class="dashboard-head">
+          <div>
+            <h1 class="dashboard-title">Alunos</h1>
+            <p class="dashboard-meta" id="total-alunos">—</p>
+          </div>
+        </div>
+
+        <div class="admin-search">
+          <input type="text" id="busca-aluno" placeholder="Buscar por nome ou e-mail...">
+        </div>
+
+        <div class="dashboard-panel">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Plano</th>
+                <th>Unidade</th>
+                <th>Conta ativa</th>
+                <th>Contatos personal</th>
+                <th>Pedidos</th>
+              </tr>
+            </thead>
+            <tbody id="alunos-tbody"></tbody>
+          </table>
+          <p class="empty-state" id="alunos-empty" hidden>Nenhum aluno encontrado.</p>
+        </div>
+      </div>
+
+      <!-- VISÃO 2: DETALHE DO ALUNO -->
+      <div id="detalhe-view" hidden>
+        <a href="#" class="admin-back" id="voltar-lista">← Voltar para a lista</a>
+
+        <div class="dashboard-head">
+          <div>
+            <h1 class="dashboard-title" id="detalhe-nome">—</h1>
+            <p class="dashboard-meta" id="detalhe-meta">—</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <p class="stat-label">Plano</p>
+            <p class="stat-value" id="detalhe-plano">—</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Unidade</p>
+            <p class="stat-value" id="detalhe-unidade">—</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Conta ativa</p>
+            <p class="stat-value" id="detalhe-conta-ativa">—</p>
+          </div>
+        </div>
+
+        <div class="dashboard-panel">
+          <h2 class="panel-title">Linha do tempo</h2>
+          <div id="timeline"></div>
+          <p class="empty-state" id="timeline-empty" hidden>Este aluno ainda não interagiu com nenhuma funcionalidade do site.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

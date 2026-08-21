@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Trainer — AcademiaFit</title>
+  <meta name="description" content="Encontre o personal trainer ideal pra alcançar seus objetivos na AcademiaFit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/personal.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+        <a href="/html/index.html">Alunos</a>
+
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger" id="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Mais <span class="nav-dropdown-caret">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-dropdown-menu">
+            <a href="/html/produtos.html">Produtos</a>
+            <a href="/html/personal.html">Personal Trainer</a>
+            <a href="/html/nutricao.html">Nutrição | Beneficios</a>
+            <a href="/html/trabalhe-conosco.html">Trabalhe Conosco</a>
+            <a href="/html/contato.html">Contato</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/html/matricula.html" class="btn btn-primary btn-sm">Matricule-se</a>
+        <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="personal-hero">
+    <div class="personal-hero-bg" aria-hidden="true"></div>
+    <div class="container personal-hero-inner">
+      <p class="eyebrow">Personal Trainer</p>
+      <h1 class="personal-title">Alguém pra <span class="text-accent">guiar</span><br>cada repetição.</h1>
+      <p class="personal-sub">Profissionais qualificados, prontos pra montar um plano com a sua cara.</p>
+    </div>
+  </section>
+
+  <!-- LISTA DE PERSONAIS -->
+  <section class="section personal-section">
+    <div class="container">
+
+      <div class="personals-grid">
+
+        <article class="personal-card">
+          <div class="personal-header">
+            <span class="personal-avatar">👨‍🏫</span>
+            <h3 class="personal-name">Carlos Silva</h3>
+            <p class="personal-specialty">Musculação &amp; Força</p>
+          </div>
+          <div class="personal-body">
+            <p class="personal-info"><strong>Experiência:</strong> 8 anos</p>
+            <p class="personal-info"><strong>Foco:</strong> Ganho de massa muscular</p>
+            <p class="personal-rating"><span class="stars">★★★★★</span><span>(24 avaliações)</span></p>
+            <button class="btn btn-primary btn-block" data-open-modal data-personal="Carlos Silva">Entrar em contato</button>
+          </div>
+        </article>
+
+        <article class="personal-card">
+          <div class="personal-header">
+            <span class="personal-avatar">👩‍🏫</span>
+            <h3 class="personal-name">Marina Costa</h3>
+            <p class="personal-specialty">Fitness &amp; Aeróbica</p>
+          </div>
+          <div class="personal-body">
+            <p class="personal-info"><strong>Experiência:</strong> 6 anos</p>
+            <p class="personal-info"><strong>Foco:</strong> Perda de peso e condicionamento</p>
+            <p class="personal-rating"><span class="stars">★★★★★</span><span>(18 avaliações)</span></p>
+            <button class="btn btn-primary btn-block" data-open-modal data-personal="Marina Costa">Entrar em contato</button>
+          </div>
+        </article>
+
+        <article class="personal-card">
+          <div class="personal-header">
+            <span class="personal-avatar">👨‍🏫</span>
+            <h3 class="personal-name">João Santos</h3>
+            <p class="personal-specialty">Treino Funcional</p>
+          </div>
+          <div class="personal-body">
+            <p class="personal-info"><strong>Experiência:</strong> 5 anos</p>
+            <p class="personal-info"><strong>Foco:</strong> Mobilidade e funcionalidade</p>
+            <p class="personal-rating"><span class="stars">★★★★☆</span><span>(15 avaliações)</span></p>
+            <button class="btn btn-primary btn-block" data-open-modal data-personal="João Santos">Entrar em contato</button>
+          </div>
+        </article>
+
+        <article class="personal-card">
+          <div class="personal-header">
+            <span class="personal-avatar">👩‍🏫</span>
+            <h3 class="personal-name">Ana Oliveira</h3>
+            <p class="personal-specialty">Yoga &amp; Pilates</p>
+          </div>
+          <div class="personal-body">
+            <p class="personal-info"><strong>Experiência:</strong> 7 anos</p>
+            <p class="personal-info"><strong>Foco:</strong> Flexibilidade e bem-estar</p>
+            <p class="personal-rating"><span class="stars">★★★★★</span><span>(21 avaliações)</span></p>
+            <button class="btn btn-primary btn-block" data-open-modal data-personal="Ana Oliveira">Entrar em contato</button>
+          </div>
+        </article>
+
+        <article class="personal-card">
+          <div class="personal-header">
+            <span class="personal-avatar">👨‍🏫</span>
+            <h3 class="personal-name">Lucas Martins</h3>
+            <p class="personal-specialty">HIIT &amp; Cross Training</p>
+          </div>
+          <div class="personal-body">
+            <p class="personal-info"><strong>Experiência:</strong> 4 anos</p>
+            <p class="personal-info"><strong>Foco:</strong> Treino intenso e rápido</p>
+            <p class="personal-rating"><span class="stars">★★★★★</span><span>(19 avaliações)</span></p>
+            <button class="btn btn-primary btn-block" data-open-modal data-personal="Lucas Martins">Entrar em contato</button>
+          </div>
+        </article>
+
+        <article class="personal-card">
+          <div class="personal-header">
+            <span class="personal-avatar">👩‍🏫</span>
+            <h3 class="personal-name">Beatriz Alves</h3>
+            <p class="personal-specialty">Nutrição &amp; Treino</p>
+          </div>
+          <div class="personal-body">
+            <p class="personal-info"><strong>Experiência:</strong> 9 anos</p>
+            <p class="personal-info"><strong>Foco:</strong> Programa personalizado com nutrição</p>
+            <p class="personal-rating"><span class="stars">★★★★★</span><span>(27 avaliações)</span></p>
+            <button class="btn btn-primary btn-block" data-open-modal data-personal="Beatriz Alves">Entrar em contato</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE CONTATO -->
+  <div class="modal" id="contact-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">&times;</button>
+      <h2 class="modal-title">Entrar em contato</h2>
+      <p class="modal-subtitle" id="modal-personal-label"></p>
+
+      <form id="contact-form" novalidate>
+        <input type="hidden" id="personal-name" name="personalName">
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">Seu nome</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-field">
+            <label for="phone">Telefone</label>
+            <input type="tel" id="phone" name="phone" placeholder="(31) 90000-0000" inputmode="numeric" maxlength="15" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="objective">Seu objetivo</label>
+            <select id="objective" name="objective" required>
+              <option value="" disabled selected>Selecione um objetivo</option>
+              <option value="musculacao">Ganho de massa muscular</option>
+              <option value="perda_peso">Perda de peso</option>
+              <option value="resistencia">Resistência e condicionamento</option>
+              <option value="flexibilidade">Flexibilidade e mobilidade</option>
+              <option value="rehab">Reabilitação e saúde</option>
+              <option value="outros">Outros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="message">Mensagem</label>
+            <textarea id="message" name="message" rows="4" placeholder="Conte pra gente seus objetivos e dúvidas..." required></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Enviar mensagem</button>
+      </form>
+
+      <div class="modal-success" id="modal-success" hidden>
+        <span class="modal-success-icon">✓</span>
+        <h3>Mensagem enviada!</h3>
+        <p id="modal-success-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </div>
+      <p class="footer-copy">&copy; 2026 AcademiaFit. Todos os direitos reservados.</p>
+      <div class="footer-links">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/personal.js"></script>
+</body>
+</html>

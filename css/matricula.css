@@ -1,0 +1,405 @@
+/* ============================================
+   ACADEMIAFIT — matrícula.css
+   ============================================ */
+
+/* ============ HERO DA MATRÍCULA ============ */
+.matricula-hero {
+  position: relative;
+  padding: 160px 0 64px;
+  overflow: hidden;
+}
+
+.matricula-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 87, 34, 0.18), transparent 55%),
+    radial-gradient(ellipse at 90% 40%, rgba(217, 43, 43, 0.14), transparent 55%),
+    var(--bg);
+}
+
+.matricula-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.matricula-title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 56px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.matricula-sub {
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+/* ============ LAYOUT DA SEÇÃO ============ */
+.matricula-section {
+  padding-top: 0;
+}
+
+.matricula-layout {
+  max-width: 720px;
+}
+
+/* ============ STEPPER ============ */
+.stepper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+.step.is-active,
+.step.is-done {
+  opacity: 1;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.step.is-active .step-number {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #fff;
+}
+.step.is-done .step-number {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.step.is-active .step-label { color: var(--text); }
+
+.step-divider {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  margin: 0 14px;
+}
+
+/* ============ FORM PANELS ============ */
+.matricula-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+}
+
+.form-panel {
+  display: none;
+  border: none;
+}
+.form-panel.is-active {
+  display: block;
+  animation: panelIn 0.25s ease;
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-panel-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  padding: 0;
+}
+
+.form-row {
+  margin-bottom: 22px;
+}
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-field-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  width: 100%;
+}
+input::placeholder { color: var(--text-dim); }
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+input:invalid[data-touched="true"],
+select:invalid[data-touched="true"] {
+  border-color: var(--accent-2);
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b3a49c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.form-error {
+  font-size: 12px;
+  color: var(--accent-2);
+  min-height: 16px;
+}
+
+/* ============ PLAN SELECT CARDS ============ */
+.plan-select-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.plan-select-card {
+  position: relative;
+  cursor: pointer;
+}
+.plan-select-card input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.plan-select-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  height: 100%;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.plan-select-card input:checked + .plan-select-body {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(255, 87, 34, 0.1), var(--bg-alt) 60%);
+}
+
+.plan-select-card input:focus-visible + .plan-select-body {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.plan-select-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+.plan-select-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.01em;
+}
+
+.plan-select-price {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+.plan-select-price small {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.plan-select-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ============ FORM NAV ============ */
+.form-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+
+/* ============ CHECKBOX ============ */
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 400;
+  cursor: pointer;
+}
+.form-check input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.form-check a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ============ SUMMARY CARD ============ */
+.summary-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.summary-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.summary-row-label {
+  color: var(--text-dim);
+}
+.summary-row-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ============ SUCCESS STATE ============ */
+.matricula-success {
+  display: none;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 56px 40px;
+}
+.matricula-success.is-visible {
+  display: block;
+  animation: panelIn 0.3s ease;
+}
+
+.matricula-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.matricula-success h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.matricula-success p {
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 440px;
+  margin: 0 auto 28px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 700px) {
+  .matricula-form {
+    padding: 28px 20px;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .step-label {
+    display: none;
+  }
+
+  .stepper {
+    margin-bottom: 32px;
+  }
+
+  .form-nav {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+  .form-nav .btn {
+    width: 100%;
+  }
+}

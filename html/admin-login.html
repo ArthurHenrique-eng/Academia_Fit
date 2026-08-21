@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — AcademiaFit</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+      <div class="header-actions">
+        <a href="/html/index.html" class="btn btn-primary btn-sm">Voltar</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="app-hero">
+    <div class="app-hero-bg" aria-hidden="true"></div>
+    <div class="container app-hero-inner">
+      <div class="auth-card">
+        <h1 class="auth-title">Painel Admin</h1>
+        <p class="auth-sub">Acesso restrito à equipe AcademiaFit.</p>
+
+        <div class="auth-alert" id="admin-login-alert"></div>
+
+        <form class="auth-form" id="admin-login-form" novalidate>
+          <div class="form-field">
+            <label for="login">Login</label>
+            <input type="text" id="login" name="login" placeholder="Seu login" required autocomplete="username">
+          </div>
+
+          <div class="form-field">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/admin-login.js"></script>
+</body>
+</html>

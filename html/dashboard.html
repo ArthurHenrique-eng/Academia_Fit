@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Área — AcademiaFit</title>
+  <meta name="description" content="Acompanhe seus treinos e evolução física na AcademiaFit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-primary btn-sm" id="logout-btn">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="dashboard-section">
+    <div class="container">
+
+      <div id="loading-state" class="empty-state">Carregando sua área...</div>
+
+      <div id="dashboard-content" hidden>
+        <div class="dashboard-head">
+          <div>
+            <h1 class="dashboard-title" id="aluno-nome">—</h1>
+            <p class="dashboard-meta" id="aluno-meta">—</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <p class="stat-label">Plano</p>
+            <p class="stat-value" id="stat-plano">—</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Unidade</p>
+            <p class="stat-value" id="stat-unidade">—</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Peso atual</p>
+            <p class="stat-value" id="stat-peso">—</p>
+          </div>
+        </div>
+
+        <div class="dashboard-panel">
+          <h2 class="panel-title">Meus treinos</h2>
+          <div id="treinos-list"></div>
+        </div>
+
+        <div class="dashboard-panel">
+          <h2 class="panel-title">Evolução física</h2>
+
+          <form class="evolucao-form" id="evolucao-form" novalidate>
+            <div class="form-field">
+              <label for="peso">Peso (kg)</label>
+              <input type="number" id="peso" name="pesoKg" step="0.1" min="1" required>
+            </div>
+            <div class="form-field">
+              <label for="gordura">% Gordura</label>
+              <input type="number" id="gordura" name="percentualGordura" step="0.1" min="0" max="100">
+            </div>
+            <div class="form-field">
+              <label for="cintura">Cintura (cm)</label>
+              <input type="number" id="cintura" name="medidaCinturaCm" step="0.1" min="1">
+            </div>
+            <button type="submit" class="btn btn-primary">Registrar</button>
+          </form>
+          <span class="form-error" id="evolucao-error"></span>
+
+          <table class="data-table" id="evolucao-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Peso (kg)</th>
+                <th>% Gordura</th>
+                <th>Cintura (cm)</th>
+              </tr>
+            </thead>
+            <tbody id="evolucao-tbody"></tbody>
+          </table>
+          <p class="empty-state" id="evolucao-empty" hidden>Nenhum registro ainda. Adicione o primeiro acima.</p>
+        </div>
+      </div>
+
+      <div id="unauthorized-state" class="empty-state" hidden>
+        Você precisa <a href="/html/login.html" style="color:var(--accent); font-weight:700;">entrar</a> pra ver sua área.
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

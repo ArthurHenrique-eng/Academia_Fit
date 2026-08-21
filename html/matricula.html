@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrícula — AcademiaFit</title>
+  <meta name="description" content="Faça sua matrícula na AcademiaFit em poucos passos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/matricula.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+        <a href="/html/index.html">Alunos</a>
+
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger" id="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Mais <span class="nav-dropdown-caret">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-dropdown-menu">
+            <a href="/html/produtos.html">Produtos</a>
+            <a href="/html/personal.html">Personal Trainer</a>
+            <a href="/html/nutricao.html">Nutrição | Beneficios</a>
+            <a href="/html/trabalhe-conosco.html">Trabalhe Conosco</a>
+            <a href="/html/contato.html">Contato</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/html/index.html" class="btn btn-primary btn-sm">Voltar</a>
+        <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+
+  <section class="matricula-hero">
+    <div class="matricula-hero-bg" aria-hidden="true"></div>
+    <div class="container matricula-hero-inner">
+      <p class="eyebrow">Matrícula</p>
+      <h1 class="matricula-title">Falta pouco pra <span class="text-accent">começar</span>.</h1>
+      <p class="matricula-sub">Preencha seus dados, escolha a unidade e o plano. Sua primeira semana é por nossa conta.</p>
+    </div>
+  </section>
+
+  
+
+  <section class="section matricula-section">
+    <div class="container matricula-layout">
+
+
+        
+      <div class="stepper" id="stepper">
+        <div class="step is-active" data-step="1">
+          <span class="step-number">1</span>
+          <span class="step-label">Dados pessoais</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step" data-step="2">
+          <span class="step-number">2</span>
+          <span class="step-label">Unidade e plano</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step" data-step="3">
+          <span class="step-number">3</span>
+          <span class="step-label">Confirmação</span>
+        </div>
+      </div>
+
+      <form class="matricula-form" id="matricula-form" novalidate>
+
+        <!-- ETAPA 1: DADOS PESSOAIS -->
+        <fieldset class="form-panel is-active" data-panel="1">
+          <legend class="form-panel-title">Seus dados</legend>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+              <span class="form-error" data-error-for="nome"></span>
+            </div>
+          </div>
+
+          <div class="form-row form-row-2">
+            <div class="form-field">
+              <label for="cpf">CPF</label>
+              <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required>
+              <span class="form-error" data-error-for="cpf"></span>
+            </div>
+            <div class="form-field">
+              <label for="nascimento">Data de nascimento</label>
+              <input type="date" id="nascimento" name="nascimento" required>
+              <span class="form-error" data-error-for="nascimento"></span>
+            </div>
+          </div>
+
+          <div class="form-row form-row-2">
+            <div class="form-field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="voce@email.com" required>
+              <span class="form-error" data-error-for="email"></span>
+            </div>
+            <div class="form-field">
+              <label for="telefone">Celular / WhatsApp</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(31) 90000-0000" inputmode="numeric" maxlength="15" required>
+              <span class="form-error" data-error-for="telefone"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="genero">Gênero</label>
+              <select id="genero" name="genero" required>
+                <option value="" disabled selected>Selecione</option>
+                <option value="feminino">Feminino</option>
+                <option value="masculino">Masculino</option>
+                <option value="outro">Outro</option>
+                <option value="nao-informar">Prefiro não informar</option>
+              </select>
+              <span class="form-error" data-error-for="genero"></span>
+            </div>
+          </div>
+
+          <div class="form-nav">
+            <span></span>
+            <button type="button" class="btn btn-primary" data-next="2">Continuar</button>
+          </div>
+        </fieldset>
+
+        <!-- ETAPA 2: UNIDADE E PLANO -->
+        <fieldset class="form-panel" data-panel="2">
+          <legend class="form-panel-title">Unidade e plano</legend>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="unidade">Escolha sua unidade</label>
+              <select id="unidade" name="unidade" required>
+                <option value="" disabled selected>Selecione uma unidade</option>
+                <option value="contagem-centro">AcademiaFit Contagem Centro</option>
+                <option value="eldorado">AcademiaFit Eldorado</option>
+                <option value="ressaca">AcademiaFit Ressaca</option>
+                <option value="betim-centro">AcademiaFit Betim Centro</option>
+                <option value="bh-savassi">AcademiaFit BH Savassi</option>
+                <option value="bh-pampulha">AcademiaFit BH Pampulha</option>
+              </select>
+              <span class="form-error" data-error-for="unidade"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-field-label">Escolha seu plano</label>
+            <div class="plan-select-grid">
+
+              <label class="plan-select-card">
+                <input type="radio" name="plano" value="premium" required>
+                <div class="plan-select-body">
+                  <span class="plan-select-name">Premium</span>
+                  <span class="plan-select-price">R$69,99<small>/mês</small></span>
+                  <span class="plan-select-desc">1 unidade, musculação e app de treino.</span>
+                </div>
+              </label>
+
+              <label class="plan-select-card">
+                <input type="radio" name="plano" value="black" checked>
+                <div class="plan-select-body">
+                  <span class="plan-select-badge">Mais escolhido</span>
+                  <span class="plan-select-name">Black</span>
+                  <span class="plan-select-price">R$99,90<small>/mês</small></span>
+                  <span class="plan-select-desc">Todas as unidades e aulas ilimitadas.</span>
+                </div>
+              </label>
+
+              <label class="plan-select-card">
+                <input type="radio" name="plano" value="pro">
+                <div class="plan-select-body">
+                  <span class="plan-select-name">Pro</span>
+                  <span class="plan-select-price">R$149,50<small>/mês</small></span>
+                  <span class="plan-select-desc">Personal trainer e nutricionista inclusos.</span>
+                </div>
+              </label>
+
+            </div>
+            <span class="form-error" data-error-for="plano"></span>
+          </div>
+
+          <div class="form-nav">
+            <button type="button" class="btn btn-outline" data-prev="1">Voltar</button>
+            <button type="button" class="btn btn-primary" data-next="3">Continuar</button>
+          </div>
+        </fieldset>
+
+        <!-- ETAPA 3: CONFIRMAÇÃO -->
+        <fieldset class="form-panel" data-panel="3">
+          <legend class="form-panel-title">Confira seus dados</legend>
+
+          <div class="summary-card" id="summary-card">
+            <!-- Preenchido via JavaScript -->
+          </div>
+
+          <div class="form-row">
+            <label class="form-check">
+              <input type="checkbox" id="termos" name="termos" required>
+              <span>Li e aceito os <a href="/termos">termos de uso</a> e a <a href="/privacidade">política de privacidade</a>.</span>
+            </label>
+            <span class="form-error" data-error-for="termos"></span>
+          </div>
+
+          <div class="form-nav">
+            <button type="button" class="btn btn-outline" data-prev="2">Voltar</button>
+            <button type="submit" class="btn btn-primary btn-lg">Concluir matrícula</button>
+          </div>
+        </fieldset>
+
+      </form>
+
+
+
+      <div class="matricula-success" id="matricula-success" hidden>
+        <span class="matricula-success-icon">✓</span>
+        <h2>Matrícula recebida!</h2>
+        <p>Confirmamos seus dados. Em breve nossa equipe entra em contato pelo WhatsApp pra combinar sua primeira visita.</p>
+        <a href="/" class="btn btn-primary">Voltar ao início</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </div>
+      <p class="footer-copy">&copy; 2026 AcademiaFit. Todos os direitos reservados.</p>
+      <div class="footer-links">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/matricula.js"></script>
+</body>
+</html>

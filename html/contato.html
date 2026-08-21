@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato — AcademiaFit</title>
+  <meta name="description" content="Fale com a AcademiaFit: unidades, telefones, formulário de contato e dúvidas frequentes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/contato.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+        <a href="/html/index.html">Alunos</a>
+
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger" id="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Mais <span class="nav-dropdown-caret">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-dropdown-menu">
+            <a href="/html/produtos.html">Produtos</a>
+            <a href="/html/personal.html">Personal Trainer</a>
+            <a href="/html/nutricao.html">Nutrição | Beneficios</a>
+            <a href="/html/trabalhe-conosco.html">Trabalhe Conosco</a>
+            <a href="/html/contato.html">Contato</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/html/matricula.html" class="btn btn-primary btn-sm">Matricule-se</a>
+        <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="contato-hero">
+    <div class="contato-hero-bg" aria-hidden="true"></div>
+    <div class="container contato-hero-inner">
+      <p class="eyebrow">Contato</p>
+      <h1 class="contato-title">Bora <span class="text-accent">conversar</span>?</h1>
+      <p class="contato-sub">Dúvidas sobre planos, unidades ou qualquer outra coisa. É só chamar.</p>
+    </div>
+  </section>
+
+  <!-- CANAIS RÁPIDOS + FORMULÁRIO -->
+  <section class="section contato-section">
+    <div class="container contato-layout">
+
+      <!-- CANAIS DE CONTATO -->
+      <div class="contato-canais">
+        <a href="https://wa.me/5531989695319" class="canal-card" target="_blank" rel="noopener">
+          <span class="canal-icon">💬</span>
+          <div>
+            <p class="canal-titulo">WhatsApp</p>
+            <p class="canal-valor">(31) 98969-5319</p>
+          </div>
+        </a>
+
+        <a href="tel:+5531989695319" class="canal-card">
+          <span class="canal-icon">📞</span>
+          <div>
+            <p class="canal-titulo">Central de atendimento</p>
+            <p class="canal-valor">(31) 98969-5319</p>
+          </div>
+        </a>
+
+        <a href="mailto:contato@academiafit.com.br" class="canal-card">
+          <span class="canal-icon">✉️</span>
+          <div>
+            <p class="canal-titulo">E-mail</p>
+            <p class="canal-valor">contato@academiafit.com.br</p>
+          </div>
+        </a>
+
+        <div class="canal-card canal-card-static">
+          <span class="canal-icon">🕒</span>
+          <div>
+            <p class="canal-titulo">Horário de atendimento</p>
+            <p class="canal-valor">Seg a Sex, 08h—20h</p>
+          </div>
+        </div>
+
+        <div class="canal-social">
+          <p class="canal-social-label">Redes sociais</p>
+          <div class="canal-social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">📘</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">🎵</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORMULÁRIO -->
+      <div class="contato-form-wrapper">
+        <form class="contato-form" id="contato-form" novalidate>
+          <h2 class="contato-form-title">Envie sua mensagem</h2>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+              <span class="form-error" data-error-for="nome"></span>
+            </div>
+          </div>
+
+          <div class="form-row form-row-2">
+            <div class="form-field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="voce@email.com" required>
+              <span class="form-error" data-error-for="email"></span>
+            </div>
+            <div class="form-field">
+              <label for="telefone">Telefone (opcional)</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(31) 90000-0000" inputmode="numeric" maxlength="15">
+              <span class="form-error" data-error-for="telefone"></span>
+            </div>
+          </div>
+
+          <div class="form-row form-row-2">
+            <div class="form-field">
+              <label for="unidade">Unidade (opcional)</label>
+              <select id="unidade" name="unidade">
+                <option value="" selected>Não sei / qualquer unidade</option>
+                <option value="contagem-centro">AcademiaFit Contagem Centro</option>
+                <option value="eldorado">AcademiaFit Eldorado</option>
+                <option value="ressaca">AcademiaFit Ressaca</option>
+                <option value="betim-centro">AcademiaFit Betim Centro</option>
+                <option value="bh-savassi">AcademiaFit BH Savassi</option>
+                <option value="bh-pampulha">AcademiaFit BH Pampulha</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="assunto">Assunto</label>
+              <select id="assunto" name="assunto" required>
+                <option value="" disabled selected>Selecione</option>
+                <option value="planos">Dúvida sobre planos</option>
+                <option value="matricula">Matrícula</option>
+                <option value="unidades">Unidades e horários</option>
+                <option value="financeiro">Financeiro / cobrança</option>
+                <option value="elogio-critica">Elogio ou crítica</option>
+                <option value="outro">Outro assunto</option>
+              </select>
+              <span class="form-error" data-error-for="assunto"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" rows="5" placeholder="Conta pra gente o que você precisa..." required></textarea>
+              <span class="form-error" data-error-for="mensagem"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Enviar mensagem</button>
+        </form>
+
+        <div class="contato-success" id="contato-success" hidden>
+          <span class="contato-success-icon">✓</span>
+          <h2>Mensagem enviada!</h2>
+          <p id="contato-success-text">Recebemos sua mensagem e vamos te responder em breve.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MAPA / UNIDADES -->
+  <section class="section section-alt" id="mapa-unidades">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Onde estamos</p>
+        <h2 class="section-title">Nossas unidades</h2>
+        <p class="section-sub">Prefere resolver pessoalmente? Passa em uma das nossas unidades em Minas Gerais.</p>
+      </div>
+
+      <div class="unidades-contato-grid">
+        <div class="unidade-contato-card">
+          <h3>AcademiaFit Contagem Centro</h3>
+          <p>Av. João César de Oliveira, 1200 — Centro, Contagem</p>
+          <p>Seg a Sex 03h — 23h | Sáb 08h—18h</p>
+          <p>(31) 98969-5319</p>
+        </div>
+        <div class="unidade-contato-card">
+          <h3>AcademiaFit Eldorado</h3>
+          <p>Av. Amazonas, 4550 — Eldorado, Contagem</p>
+          <p>Seg a Sex 03h — 23h | Sáb 08h—18h</p>
+          <p>(31) 98969-5319</p>
+        </div>
+        <div class="unidade-contato-card">
+          <h3>AcademiaFit Ressaca</h3>
+          <p>Rua Além Paraíba, 320 — Ressaca, Contagem</p>
+          <p>Seg a Sex 06h—22h | Sáb 08h—16h</p>
+          <p>(31) 98969-5319</p>
+        </div>
+        <div class="unidade-contato-card">
+          <h3>AcademiaFit Betim Centro</h3>
+          <p>Av. Governador Valadares, 890 — Centro, Betim</p>
+          <p>Seg a Sex 03h — 23h | Sáb 08h—18h</p>
+          <p>(31) 98969-5319</p>
+        </div>
+        <div class="unidade-contato-card">
+          <h3>AcademiaFit BH Savassi</h3>
+          <p>Rua Pernambuco, 1100 — Savassi, Belo Horizonte</p>
+          <p>Seg a Sex 03h — 23h | Sáb/Dom 08h—18h</p>
+          <p>(31) 98969-5319</p>
+        </div>
+        <div class="unidade-contato-card">
+          <h3>AcademiaFit BH Pampulha</h3>
+          <p>Av. Otacílio Negrão de Lima, 3000 — Pampulha, Belo Horizonte</p>
+          <p>Seg a Sex 03h — 23h | Sáb/Dom 08h—18h</p>
+          <p>(31) 98969-5319</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Dúvidas frequentes</p>
+        <h2 class="section-title">Perguntas frequentes</h2>
+      </div>
+
+      <div class="faq-list" id="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Posso treinar em qualquer unidade com qualquer plano?
+            <span class="faq-caret">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Depende do plano. O Premium dá acesso a apenas 1 unidade escolhida na matrícula. Já os planos Black e Pro liberam acesso a todas as unidades da rede em Minas Gerais.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Existe fidelidade no contrato?
+            <span class="faq-caret">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Não. Todos os nossos planos são mensais e sem fidelidade. Você pode cancelar quando quiser, direto pela unidade ou pelo atendimento.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Como funciona a primeira semana gratuita?
+            <span class="faq-caret">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Ao se matricular, você tem 7 dias pra treinar sem custo. Se não gostar, é só avisar dentro desse prazo e nada é cobrado.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            O chat com nutricionista está disponível em qual plano?
+            <span class="faq-caret">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>O chat com nutricionista é exclusivo de quem tem o plano Pro. Alunos de outros planos podem fazer upgrade a qualquer momento na área de matrícula.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Como faço pra trabalhar na AcademiaFit?
+            <span class="faq-caret">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Acesse a página <a href="/html/trabalhe-conosco.html">Trabalhe Conosco</a>, veja as vagas abertas (personal, recepção, limpeza, administrativo e mais) e envie sua candidatura por lá.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </div>
+      <p class="footer-copy">&copy; 2026 AcademiaFit. Todos os direitos reservados.</p>
+      <div class="footer-links">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/contato.js"></script>
+</body>
+</html>

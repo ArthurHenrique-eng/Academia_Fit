@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos — AcademiaFit</title>
+  <meta name="description" content="Alimentação, suplementos e equipamentos pra completar seu treino na AcademiaFit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/produtos.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+        <a href="/html/index.html">Alunos</a>
+
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger" id="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Mais <span class="nav-dropdown-caret">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-dropdown-menu">
+            <a href="/html/produtos.html">Produtos</a>
+            <a href="/html/personal.html">Personal Trainer</a>
+            <a href="/html/nutricao.html">Nutrição | Beneficios</a>
+            <a href="/html/trabalhe-conosco.html">Trabalhe Conosco</a>
+            <a href="/html/contato.html">Contato</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/html/index.html" class="btn btn-primary btn-sm">Voltar</a>
+        <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO DA LOJA -->
+  <section class="produtos-hero">
+    <div class="produtos-hero-bg" aria-hidden="true"></div>
+    <div class="container produtos-hero-inner">
+      <p class="eyebrow">Loja AcademiaFit</p>
+      <h1 class="produtos-title">Pra completar<br><span class="text-accent">seu treino</span>.</h1>
+      <p class="produtos-sub">Alimentação, suplementos e equipamentos selecionados pra quem leva o treino a sério.</p>
+    </div>
+  </section>
+
+  <!-- FILTROS -->
+  <section class="section produtos-section">
+    <div class="container">
+
+      <div class="filter-bar">
+        <button class="filter-btn is-active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="alimentacao">🍎 Alimentação</button>
+        <button class="filter-btn" data-filter="suplementos">💊 Suplementos</button>
+        <button class="filter-btn" data-filter="equipamentos">🏋️ Equipamentos</button>
+      </div>
+
+      <!-- ALIMENTAÇÃO -->
+      <div class="category-block" id="alimentacao" data-category-block="alimentacao">
+        <h2 class="category-title">🍎 Alimentação</h2>
+        <div class="products-grid">
+
+          <article class="product-card" data-category="alimentacao">
+            <div class="product-image">🥚</div>
+            <div class="product-info">
+              <p class="product-category">Alimentação</p>
+              <h3 class="product-name">Ovos Caipiras</h3>
+              <p class="product-description">Caixa com 30 ovos frescos e naturais. Excelente fonte de proteína.</p>
+              <p class="product-price">R$ 18,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="alimentacao">
+            <div class="product-image">🍗</div>
+            <div class="product-info">
+              <p class="product-category">Alimentação</p>
+              <h3 class="product-name">Peito de Frango</h3>
+              <p class="product-description">1kg de peito de frango desfiado e congelado. Proteína pura.</p>
+              <p class="product-price">R$ 24,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="alimentacao">
+            <div class="product-image">🥗</div>
+            <div class="product-info">
+              <p class="product-category">Alimentação</p>
+              <h3 class="product-name">Mix de Vegetais</h3>
+              <p class="product-description">500g de vegetais congelados mistos. Vitaminas e minerais essenciais.</p>
+              <p class="product-price">R$ 12,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="alimentacao">
+            <div class="product-image">🍚</div>
+            <div class="product-info">
+              <p class="product-category">Alimentação</p>
+              <h3 class="product-name">Arroz Integral</h3>
+              <p class="product-description">5kg de arroz integral. Carboidrato de qualidade e fibras.</p>
+              <p class="product-price">R$ 22,50</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="alimentacao">
+            <div class="product-image">🥜</div>
+            <div class="product-info">
+              <p class="product-category">Alimentação</p>
+              <h3 class="product-name">Amendoim Torrado</h3>
+              <p class="product-description">1kg de amendoim torrado sem sal. Gorduras boas e proteína.</p>
+              <p class="product-price">R$ 15,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="alimentacao">
+            <div class="product-image">🍌</div>
+            <div class="product-info">
+              <p class="product-category">Alimentação</p>
+              <h3 class="product-name">Banana Orgânica</h3>
+              <p class="product-description">Cacho com 6 bananas. Potássio e carboidratos naturais.</p>
+              <p class="product-price">R$ 8,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- SUPLEMENTOS -->
+      <div class="category-block" id="suplementos" data-category-block="suplementos">
+        <h2 class="category-title">💊 Suplementos</h2>
+        <div class="products-grid">
+
+          <article class="product-card" data-category="suplementos">
+            <div class="product-image">🏋️</div>
+            <div class="product-info">
+              <p class="product-category">Suplemento</p>
+              <h3 class="product-name">Whey Protein</h3>
+              <p class="product-description">1kg de Whey Protein Concentrado. Sabor chocolate.</p>
+              <p class="product-price">R$ 89,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="suplementos">
+            <div class="product-image">💪</div>
+            <div class="product-info">
+              <p class="product-category">Suplemento</p>
+              <h3 class="product-name">Creatina Monohidratada</h3>
+              <p class="product-description">300g de Creatina 100% pura. Aumenta força e resistência.</p>
+              <p class="product-price">R$ 49,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="suplementos">
+            <div class="product-image">⚡</div>
+            <div class="product-info">
+              <p class="product-category">Suplemento</p>
+              <h3 class="product-name">BCAA</h3>
+              <p class="product-description">250g de BCAA 4:1:1. Recuperação muscular pós-treino.</p>
+              <p class="product-price">R$ 59,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="suplementos">
+            <div class="product-image">🔥</div>
+            <div class="product-info">
+              <p class="product-category">Suplemento</p>
+              <h3 class="product-name">Pré-Treino</h3>
+              <p class="product-description">300g de Pré-Treino. Energia e foco para o treino intenso.</p>
+              <p class="product-price">R$ 74,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="suplementos">
+            <div class="product-image">🥤</div>
+            <div class="product-info">
+              <p class="product-category">Suplemento</p>
+              <h3 class="product-name">Multivitamínico</h3>
+              <p class="product-description">60 cápsulas. Vitaminas e minerais essenciais diários.</p>
+              <p class="product-price">R$ 39,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="suplementos">
+            <div class="product-image">💊</div>
+            <div class="product-info">
+              <p class="product-category">Suplemento</p>
+              <h3 class="product-name">Ômega 3</h3>
+              <p class="product-description">120 cápsulas. Saúde cardiovascular e anti-inflamatório.</p>
+              <p class="product-price">R$ 44,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- EQUIPAMENTOS -->
+      <div class="category-block" id="equipamentos" data-category-block="equipamentos">
+        <h2 class="category-title">🏋️ Equipamentos</h2>
+        <div class="products-grid">
+
+          <article class="product-card" data-category="equipamentos">
+            <div class="product-image">🎒</div>
+            <div class="product-info">
+              <p class="product-category">Equipamento</p>
+              <h3 class="product-name">Mochila Academia</h3>
+              <p class="product-description">Mochila resistente com compartimentos. Suporta até 25kg.</p>
+              <p class="product-price">R$ 79,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="equipamentos">
+            <div class="product-image">🥾</div>
+            <div class="product-info">
+              <p class="product-category">Equipamento</p>
+              <h3 class="product-name">Tênis Academia</h3>
+              <p class="product-description">Tênis profissional com amortecimento. Conforto garantido.</p>
+              <p class="product-price">R$ 189,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="equipamentos">
+            <div class="product-image">⏱️</div>
+            <div class="product-info">
+              <p class="product-category">Equipamento</p>
+              <h3 class="product-name">Relógio Inteligente</h3>
+              <p class="product-description">Monitor cardíaco e passos. Resistente à água.</p>
+              <p class="product-price">R$ 249,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="equipamentos">
+            <div class="product-image">🧤</div>
+            <div class="product-info">
+              <p class="product-category">Equipamento</p>
+              <h3 class="product-name">Luvas de Musculação</h3>
+              <p class="product-description">Par de luvas com proteção. Respiráveis e confortáveis.</p>
+              <p class="product-price">R$ 54,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="equipamentos">
+            <div class="product-image">🎽</div>
+            <div class="product-info">
+              <p class="product-category">Equipamento</p>
+              <h3 class="product-name">Camiseta Academia</h3>
+              <p class="product-description">Camiseta dry-fit. Absorve suor e seca rápido.</p>
+              <p class="product-price">R$ 49,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="equipamentos">
+            <div class="product-image">🎩</div>
+            <div class="product-info">
+              <p class="product-category">Equipamento</p>
+              <h3 class="product-name">Boné Esportivo</h3>
+              <p class="product-description">Boné anti-UV com ajuste regulável. Para sol intenso.</p>
+              <p class="product-price">R$ 39,90</p>
+              <button class="btn btn-primary btn-block">Comprar</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <p class="products-empty" id="products-empty" hidden>Nenhum produto encontrado nessa categoria.</p>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </div>
+      <p class="footer-copy">&copy; 2026 AcademiaFit. Todos os direitos reservados.</p>
+      <div class="footer-links">
+        <a href="/html/index.html">Planos</a>
+        <a href="/html/index.html">Unidades</a>
+        <a href="/html/index.html">Estrutura</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/produtos.js"></script>
+</body>
+</html>

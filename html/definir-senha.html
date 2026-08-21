@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Definir senha — AcademiaFit</title>
+  <meta name="description" content="Defina a senha da sua conta AcademiaFit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+      <div class="header-actions">
+        <a href="/html/index.html" class="btn btn-primary btn-sm">Voltar</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="app-hero">
+    <div class="app-hero-bg" aria-hidden="true"></div>
+    <div class="container app-hero-inner">
+      <div class="auth-card">
+        <h1 class="auth-title">Definir senha</h1>
+        <p class="auth-sub">Sua matrícula já foi feita — crie uma senha pra acessar sua conta.</p>
+
+        <div class="auth-alert" id="definir-alert"></div>
+
+        <form class="auth-form" id="definir-form" novalidate>
+          <div class="form-field">
+            <label for="email">E-mail usado na matrícula</label>
+            <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+            <span class="form-error" id="email-error"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="senha">Nova senha</label>
+            <input type="password" id="senha" name="senha" placeholder="Mínimo 6 caracteres" required minlength="6">
+            <span class="form-error" id="senha-error"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="confirmar-senha">Confirmar senha</label>
+            <input type="password" id="confirmar-senha" name="confirmarSenha" placeholder="Repita a senha" required minlength="6">
+            <span class="form-error" id="confirmar-senha-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Definir senha</button>
+        </form>
+
+        <p class="auth-footer">
+          Já tem senha? <a href="/html/login.html">Fazer login</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/definir-senha.js"></script>
+</body>
+</html>
