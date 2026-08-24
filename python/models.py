@@ -43,6 +43,10 @@ class Usuario(db.Model):
     senha_hash = db.Column(db.String(255), nullable=True)
     telefone = db.Column(db.String(20))
     data_nascimento = db.Column(db.Date)
+    # Usada para calcular o IMC junto com o peso mais recente de
+    # evolucao_fisica. Nula até o aluno preencher pela primeira vez
+    # na calculadora de IMC do dashboard.
+    altura_cm = db.Column(db.Numeric(5, 1), nullable=True)
     genero = db.Column(
         db.Enum("feminino", "masculino", "outro", "nao-informar", name="genero_enum")
     )

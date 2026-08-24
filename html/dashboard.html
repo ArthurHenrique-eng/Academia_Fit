@@ -4,12 +4,15 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Minha Área — AcademiaFit</title>
-  <meta name="description" content="Acompanhe seus treinos e evolução física na AcademiaFit.">
+  <meta name="description" content="Acompanhe seus treinos, evolução física, produtos, personal trainer e nutrição na AcademiaFit.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/nutricao.css">
+  <link rel="stylesheet" href="/css/produtos.css">
+  <link rel="stylesheet" href="/css/personal.css">
 </head>
 <body>
 
@@ -51,11 +54,63 @@
             <p class="stat-label">Peso atual</p>
             <p class="stat-value" id="stat-peso">—</p>
           </div>
+          <div class="stat-card">
+            <p class="stat-label">IMC atual</p>
+            <p class="stat-value" id="stat-imc">—</p>
+          </div>
         </div>
 
         <div class="dashboard-panel">
           <h2 class="panel-title">Meus treinos</h2>
           <div id="treinos-list"></div>
+        </div>
+
+        <!-- ============ CALCULADORA / HISTÓRICO DE IMC ============ -->
+        <div class="dashboard-panel">
+          <h2 class="panel-title">Calculadora de IMC</h2>
+
+          <form class="evolucao-form" id="altura-form" novalidate>
+            <div class="form-field">
+              <label for="altura-cm">Sua altura (cm)</label>
+              <input type="number" id="altura-cm" name="alturaCm" step="0.1" min="100" max="250" placeholder="Ex: 175">
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar altura</button>
+          </form>
+          <span class="form-error" id="altura-error"></span>
+
+          <div class="imc-layout" id="imc-layout" style="margin-top: 24px;">
+            <div class="imc-result" id="imc-result" style="min-height: auto; padding: 24px;">
+              <p class="imc-result-placeholder" id="imc-placeholder">Cadastre sua altura e registre seu peso em "Evolução física" para ver seu IMC aqui.</p>
+
+              <div class="imc-result-content" id="imc-content" hidden>
+                <span class="imc-value" id="imc-value">0.0</span>
+                <span class="imc-classification" id="imc-classification">—</span>
+                <div class="imc-scale" id="imc-scale">
+                  <span class="imc-scale-marker" id="imc-marker"></span>
+                </div>
+                <div class="imc-scale-labels">
+                  <span>Abaixo do peso</span>
+                  <span>Normal</span>
+                  <span>Sobrepeso</span>
+                  <span>Obesidade</span>
+                </div>
+                <p class="imc-note">Baseado no seu peso mais recente e na altura cadastrada. Esse valor é apenas uma referência geral.</p>
+              </div>
+            </div>
+          </div>
+
+          <table class="data-table" id="imc-table" style="margin-top: 24px;" hidden>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Peso (kg)</th>
+                <th>IMC</th>
+                <th>Classificação</th>
+              </tr>
+            </thead>
+            <tbody id="imc-tbody"></tbody>
+          </table>
+          <p class="empty-state" id="imc-empty" hidden>Nenhum histórico de IMC ainda. Registre seu peso em "Evolução física" para começar.</p>
         </div>
 
         <div class="dashboard-panel">
@@ -91,6 +146,127 @@
           </table>
           <p class="empty-state" id="evolucao-empty" hidden>Nenhum registro ainda. Adicione o primeiro acima.</p>
         </div>
+
+        <!-- ============ ABAS: PRODUTOS / PERSONAL / NUTRIÇÃO & BENEFÍCIOS ============ -->
+        <div class="dashboard-panel">
+          <div class="dashboard-tabs" id="dashboard-tabs">
+            <button class="dashboard-tab is-active" data-tab="produtos" type="button">Produtos</button>
+            <button class="dashboard-tab" data-tab="personal" type="button">Personal Trainer</button>
+            <button class="dashboard-tab" data-tab="nutricao" type="button">Nutrição &amp; Benefícios</button>
+          </div>
+
+          <!-- ---- ABA: PRODUTOS ---- -->
+          <div class="dashboard-tab-panel is-active" data-tab-panel="produtos" id="tab-panel-produtos">
+            <div class="filter-bar" id="produtos-filter-bar">
+              <button class="filter-btn is-active" data-filter="todos" type="button">Todos</button>
+              <button class="filter-btn" data-filter="alimentacao" type="button">🍎 Alimentação</button>
+              <button class="filter-btn" data-filter="suplementos" type="button">💊 Suplementos</button>
+              <button class="filter-btn" data-filter="equipamentos" type="button">🏋️ Equipamentos</button>
+            </div>
+
+            <div id="produtos-categorias"></div>
+            <p class="empty-state" id="produtos-empty" hidden>Nenhum produto encontrado nessa categoria.</p>
+
+            <h3 class="dashboard-subtitle">Meus pedidos</h3>
+            <table class="data-table" id="pedidos-table" hidden>
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Qtd</th>
+                  <th>Preço unit.</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody id="pedidos-tbody"></tbody>
+            </table>
+            <p class="empty-state" id="pedidos-empty" hidden>Você ainda não fez nenhum pedido.</p>
+          </div>
+
+          <!-- ---- ABA: PERSONAL TRAINER ---- -->
+          <div class="dashboard-tab-panel" data-tab-panel="personal" id="tab-panel-personal">
+            <div class="personals-grid" id="personal-grid"></div>
+            <p class="empty-state" id="personal-empty" hidden>Nenhum personal trainer disponível no momento.</p>
+
+            <h3 class="dashboard-subtitle">Meus contatos</h3>
+            <table class="data-table" id="contatos-personal-table" hidden>
+              <thead>
+                <tr>
+                  <th>Personal</th>
+                  <th>Objetivo</th>
+                  <th>Mensagem</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody id="contatos-personal-tbody"></tbody>
+            </table>
+            <p class="empty-state" id="contatos-personal-empty" hidden>Você ainda não entrou em contato com nenhum personal.</p>
+          </div>
+
+          <!-- ---- ABA: NUTRIÇÃO & BENEFÍCIOS ---- -->
+          <div class="dashboard-tab-panel" data-tab-panel="nutricao" id="tab-panel-nutricao">
+            <div class="nutri-chat-wrapper">
+
+              <div class="nutri-chat-locked" id="dash-nutri-locked">
+                <span class="nutri-chat-lock-icon">🔒</span>
+                <h3>Esse chat é exclusivo do plano Pro</h3>
+                <p>Assine o plano Pro e converse em tempo real com um nutricionista pra ajustar sua dieta, tirar dúvidas e receber orientação personalizada.</p>
+                <div class="nutri-chat-locked-actions">
+                  <a href="/html/matricula.html" class="btn btn-primary btn-lg">Assinar plano Pro</a>
+                </div>
+              </div>
+
+              <div class="nutri-chat" id="dash-nutri-chat" hidden>
+                <div class="nutri-chat-header">
+                  <span class="nutri-chat-avatar">🩺</span>
+                  <div>
+                    <p class="nutri-chat-name">Nutricionista AcademiaFit</p>
+                    <p class="nutri-chat-status">Online agora</p>
+                  </div>
+                </div>
+
+                <div class="nutri-chat-messages" id="dash-nutri-messages">
+                  <div class="nutri-msg nutri-msg-received">
+                    Oi! Tudo bem? Sou nutricionista aqui da AcademiaFit. Me conta, no que posso te ajudar hoje?
+                  </div>
+                </div>
+
+                <form class="nutri-chat-input-row" id="dash-nutri-form">
+                  <input type="text" id="dash-nutri-input" placeholder="Digite sua mensagem..." autocomplete="off" required>
+                  <button type="submit" class="btn btn-primary">Enviar</button>
+                </form>
+              </div>
+
+            </div>
+
+            <h3 class="dashboard-subtitle">Benefícios do plano Pro</h3>
+            <div class="benefits-grid">
+              <div class="benefit-card">
+                <span class="benefit-icon">📋</span>
+                <h3>Plano alimentar personalizado</h3>
+                <p>Receba um plano de refeições pensado para seus objetivos e rotina.</p>
+              </div>
+              <div class="benefit-card">
+                <span class="benefit-icon">🩺</span>
+                <h3>Suporte com nutricionista</h3>
+                <p>Tenha orientação profissional para tirar dúvidas e ajustar sua dieta.</p>
+              </div>
+              <div class="benefit-card">
+                <span class="benefit-icon">📚</span>
+                <h3>Conteúdos exclusivos</h3>
+                <p>Acesse dicas, receitas e sugestões para tornar sua alimentação mais saudável.</p>
+              </div>
+              <div class="benefit-card">
+                <span class="benefit-icon">🚀</span>
+                <h3>Resultados mais rápidos</h3>
+                <p>Uma alimentação adequada potencializa seus treinos e ajuda a manter o foco.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
       </div>
 
       <div id="unauthorized-state" class="empty-state" hidden>
@@ -98,6 +274,67 @@
       </div>
     </div>
   </section>
+
+  <!-- MODAL DE CONTATO COM PERSONAL (dentro da dashboard) -->
+  <div class="modal" id="personal-contact-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="personal-modal-close" aria-label="Fechar" type="button">&times;</button>
+      <h2 class="modal-title">Entrar em contato</h2>
+      <p class="modal-subtitle" id="personal-modal-label"></p>
+
+      <form id="personal-contact-form" novalidate>
+        <input type="hidden" id="personal-personalName" name="personalName">
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="personal-name">Seu nome</label>
+            <input type="text" id="personal-name" name="name" required>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-field">
+            <label for="personal-email">E-mail</label>
+            <input type="email" id="personal-email" name="email" required>
+          </div>
+          <div class="form-field">
+            <label for="personal-phone">Telefone</label>
+            <input type="tel" id="personal-phone" name="phone" placeholder="(31) 90000-0000" inputmode="numeric" maxlength="15" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="personal-objective">Seu objetivo</label>
+            <select id="personal-objective" name="objective" required>
+              <option value="" disabled selected>Selecione um objetivo</option>
+              <option value="musculacao">Ganho de massa muscular</option>
+              <option value="perda_peso">Perda de peso</option>
+              <option value="resistencia">Resistência e condicionamento</option>
+              <option value="flexibilidade">Flexibilidade e mobilidade</option>
+              <option value="rehab">Reabilitação e saúde</option>
+              <option value="outros">Outros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="personal-message">Mensagem</label>
+            <textarea id="personal-message" name="message" rows="4" placeholder="Conte pra gente seus objetivos e dúvidas..." required></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Enviar mensagem</button>
+      </form>
+
+      <div class="modal-success" id="personal-modal-success" hidden>
+        <span class="modal-success-icon">✓</span>
+        <h3>Mensagem enviada!</h3>
+        <p id="personal-modal-success-text"></p>
+      </div>
+    </div>
+  </div>
 
   <script src="/js/script.js"></script>
   <script src="/js/dashboard.js"></script>

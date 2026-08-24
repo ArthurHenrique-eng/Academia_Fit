@@ -283,6 +283,54 @@ textarea:focus {
 
 .evolucao-form .btn { height: 48px; }
 
+/* ============ DASHBOARD: ABAS (Produtos / Personal / Nutrição) ============ */
+.dashboard-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dashboard-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px 18px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+.dashboard-tab:hover { color: var(--text); }
+.dashboard-tab.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.dashboard-tab-panel { display: none; }
+.dashboard-tab-panel.is-active {
+  display: block;
+  animation: dashPanelIn 0.25s ease;
+}
+
+@keyframes dashPanelIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-subtitle {
+  font-family: var(--font-display);
+  font-size: 19px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 32px 0 16px;
+}
+.dashboard-subtitle:first-child { margin-top: 0; }
+
 /* ============ ADMIN: LISTA DE ALUNOS ============ */
 .admin-search {
   margin-bottom: 20px;
@@ -356,7 +404,201 @@ textarea:focus {
 
 .timeline-content strong { color: var(--accent); }
 
+/* ============ MODAL GENÉRICO (usado no CRUD de treinos) ============ */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(14, 11, 10, 0.78);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal.is-open { display: flex; }
+
+.modal-content {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.modal-close:hover { color: var(--text); }
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.modal-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.form-row { margin-bottom: 20px; }
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-field-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.form-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 400;
+  cursor: pointer;
+}
+.form-check input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ============ ADMIN: TREINOS (CRUD) ============ */
+.panel-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.panel-head-row .panel-title { margin-bottom: 0; }
+
+.treino-admin-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.treino-admin-card:last-child { margin-bottom: 0; }
+
+.treino-admin-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.treino-admin-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.treino-admin-actions .btn {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.treino-admin-exercicios {
+  margin-top: 12px;
+}
+
+/* ============ MODAL: variante maior (form de treino) ============ */
+.modal-content-lg {
+  max-width: 680px;
+}
+
+.exercicios-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 0 8px;
+}
+.exercicios-head-row .form-field-label { margin-bottom: 0; }
+
+.exercicio-row-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  background: var(--bg-alt);
+}
+
+.exercicio-row-form .form-field { gap: 4px; }
+.exercicio-row-form label {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.exercicio-row-form input {
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.btn-remove-exercicio {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.btn-remove-exercicio:hover {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
 @media (max-width: 640px) {
   .auth-card { padding: 28px 20px; }
   .dashboard-grid { grid-template-columns: 1fr; }
+  .dashboard-tab { padding: 10px 12px; font-size: 13px; }
+
+  .exercicio-row-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .btn-remove-exercicio {
+    justify-self: end;
+  }
 }

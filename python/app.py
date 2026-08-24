@@ -24,6 +24,7 @@ def create_app():
     from routes.produtos import produtos_bp
     from routes.dashboard import dashboard_bp
     from routes.admin import admin_bp
+    from routes.admin_treinos import admin_treinos_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(contato_bp, url_prefix="/api")
@@ -34,6 +35,7 @@ def create_app():
     app.register_blueprint(produtos_bp, url_prefix="/api")
     app.register_blueprint(dashboard_bp, url_prefix="/api")
     app.register_blueprint(admin_bp, url_prefix="/api")
+    app.register_blueprint(admin_treinos_bp, url_prefix="/api")
 
     @app.get("/api/health")
     def health():

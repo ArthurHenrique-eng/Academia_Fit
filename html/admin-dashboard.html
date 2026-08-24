@@ -91,6 +91,17 @@
           </div>
         </div>
 
+        <!-- ============ TREINOS DO ALUNO (CRUD) ============ -->
+        <div class="dashboard-panel">
+          <div class="panel-head-row">
+            <h2 class="panel-title">Treinos</h2>
+            <button class="btn btn-primary btn-sm" id="novo-treino-btn" type="button">+ Novo treino</button>
+          </div>
+
+          <div id="treinos-admin-list"></div>
+          <p class="empty-state" id="treinos-admin-empty" hidden>Nenhum treino cadastrado pra este aluno ainda.</p>
+        </div>
+
         <div class="dashboard-panel">
           <h2 class="panel-title">Linha do tempo</h2>
           <div id="timeline"></div>
@@ -100,6 +111,74 @@
 
     </div>
   </section>
+
+  <!-- ============ MODAL: CRIAR / EDITAR TREINO ============ -->
+  <div class="modal" id="treino-modal">
+    <div class="modal-content modal-content-lg">
+      <button class="modal-close" id="treino-modal-close" aria-label="Fechar" type="button">&times;</button>
+      <h2 class="modal-title" id="treino-modal-title">Novo treino</h2>
+      <p class="modal-subtitle">Preencha os dados do treino e adicione os exercícios.</p>
+
+      <form id="treino-form" novalidate>
+        <input type="hidden" id="treino-id" value="">
+
+        <div class="form-row form-row-2">
+          <div class="form-field">
+            <label for="treino-nome">Nome do treino</label>
+            <input type="text" id="treino-nome" name="nome" placeholder="Ex: Treino A - Peito e Tríceps" required>
+            <span class="form-error" id="treino-nome-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="treino-objetivo">Objetivo (opcional)</label>
+            <input type="text" id="treino-objetivo" name="objetivo" placeholder="Ex: Hipertrofia">
+          </div>
+        </div>
+
+        <div class="form-row" id="treino-ativo-row" hidden>
+          <label class="form-check">
+            <input type="checkbox" id="treino-ativo" checked>
+            <span>Treino ativo (visível pro aluno no dashboard)</span>
+          </label>
+        </div>
+
+        <div class="exercicios-head-row">
+          <label class="form-field-label">Exercícios</label>
+          <button type="button" class="btn btn-outline btn-sm" id="add-exercicio-btn">+ Adicionar exercício</button>
+        </div>
+        <span class="form-error" id="treino-exercicios-error"></span>
+
+        <div id="exercicios-list"></div>
+
+        <div class="form-nav">
+          <span></span>
+          <button type="submit" class="btn btn-primary btn-lg">Salvar treino</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Template de uma linha de exercício (clonado via JS) -->
+  <template id="exercicio-row-template">
+    <div class="exercicio-row-form">
+      <div class="form-field">
+        <label>Nome do exercício</label>
+        <input type="text" class="ex-nome" placeholder="Ex: Supino reto" required>
+      </div>
+      <div class="form-field exercicio-field-sm">
+        <label>Séries</label>
+        <input type="number" class="ex-series" min="1" placeholder="4" required>
+      </div>
+      <div class="form-field exercicio-field-sm">
+        <label>Repetições</label>
+        <input type="text" class="ex-repeticoes" placeholder="8-12" required>
+      </div>
+      <div class="form-field exercicio-field-sm">
+        <label>Carga (kg)</label>
+        <input type="number" class="ex-carga" step="0.5" min="0" placeholder="Opcional">
+      </div>
+      <button type="button" class="btn-remove-exercicio" aria-label="Remover exercício">&times;</button>
+    </div>
+  </template>
 
   <script src="/js/script.js"></script>
   <script src="/js/admin-dashboard.js"></script>

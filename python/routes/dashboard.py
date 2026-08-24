@@ -1,7 +1,13 @@
 from flask import Blueprint, request, jsonify, session
 
 from extensions import db
-from models import Usuario, Treino, EvolucaoFisica
+from models import (
+    Usuario,
+    Treino,
+    EvolucaoFisica,
+    PedidoProduto,
+    ContatoPersonal,
+)
 
 dashboard_bp = Blueprint("dashboard", __name__)
 
@@ -15,6 +21,16 @@ def _usuario_logado():
         session.clear()
         return None
     return usuario
+
+
+def _classificar_imc(imc: float) -> str:
+    if imc < 18.5:
+        return "Abaixo do peso"
+    if imc < 25:
+        return "Peso normal"
+    if imc < 30:
+        return "Sobrepeso"
+    return "Obesidade"
 
 
 @dashboard_bp.get("/dashboard")
@@ -105,3 +121,141 @@ def registrar_evolucao():
     db.session.commit()
 
     return jsonify({"mensagem": "Registro de evolução salvo com sucesso."}), 201
+
+
+@dashboard_bp.get("/dashboard/imc")
+def imc():
+    """
+    Calcula o IMC do aluno logado usando a altura salva na conta
+    (usuarios.altura_cm) e o peso mais recente de evolucao_fisica.
+    Também devolve o histórico de IMC calculado ponto a ponto (cada
+    registro de evolução usa a mesma altura atual do usuário, já
+    que o formulário de evolução física não coleta altura).
+    """
+    usuario = _usuario_logado()
+    if not usuario:
+        return jsonify({"erro": "Não autenticado."}), 401
+
+    if not usuario.altura_cm:
+        return jsonify(
+            {
+                "alturaCm": None,
+                "atual": None,
+                "historico": [],
+                "mensagem": "Cadastre sua altura para calcular o IMC.",
+            }
+        ), 200
+
+    altura_m = float(usuario.altura_cm) / 100
+    evolucao = (
+        EvolucaoFisica.query.filter_by(usuario_id=usuario.id)
+        .order_by(EvolucaoFisica.registrado_em)
+        .all()
+    )
+
+    historico = []
+    for ev in evolucao:
+        peso = float(ev.peso_kg)
+        valor_imc = round(peso / (altura_m ** 2), 1)
+        historico.append(
+            {
+                "data": ev.registrado_em.isoformat(),
+                "pesoKg": peso,
+                "imc": valor_imc,
+                "classificacao": _classificar_imc(valor_imc),
+            }
+        )
+
+    atual = historico[-1] if historico else None
+
+    return jsonify(
+        {
+            "alturaCm": float(usuario.altura_cm),
+            "atual": atual,
+            "historico": historico,
+        }
+    ), 200
+
+
+@dashboard_bp.post("/usuario/altura")
+def definir_altura():
+    """
+    Salva/atualiza a altura do aluno logado. Necessário porque nem
+    matricula.html nem o dashboard atual coletam esse dado, e o IMC
+    depende dele.
+    """
+    usuario = _usuario_logado()
+    if not usuario:
+        return jsonify({"erro": "Não autenticado."}), 401
+
+    data = request.get_json(silent=True) or {}
+    altura_cm = data.get("alturaCm")
+
+    try:
+        altura_cm = float(altura_cm)
+        if not (100 <= altura_cm <= 250):
+            raise ValueError
+    except (TypeError, ValueError):
+        return jsonify({"erro": "Informe uma altura válida em cm (entre 100 e 250)."}), 400
+
+    usuario.altura_cm = altura_cm
+    db.session.commit()
+
+    return jsonify({"mensagem": "Altura salva com sucesso.", "alturaCm": altura_cm}), 200
+
+
+@dashboard_bp.get("/meus-pedidos")
+def meus_pedidos():
+    """Lista os pedidos de produto do aluno logado, mais recentes primeiro."""
+    usuario = _usuario_logado()
+    if not usuario:
+        return jsonify({"erro": "Não autenticado."}), 401
+
+    pedidos = (
+        PedidoProduto.query.filter_by(usuario_id=usuario.id)
+        .order_by(PedidoProduto.criado_em.desc())
+        .all()
+    )
+
+    return jsonify(
+        [
+            {
+                "id": p.id,
+                "produto": p.produto.nome,
+                "emoji": p.produto.emoji,
+                "quantidade": p.quantidade,
+                "precoUnitario": float(p.preco_unitario),
+                "total": float(p.preco_unitario) * p.quantidade,
+                "status": p.status,
+                "criadoEm": p.criado_em.isoformat() if p.criado_em else None,
+            }
+            for p in pedidos
+        ]
+    ), 200
+
+
+@dashboard_bp.get("/meus-contatos-personal")
+def meus_contatos_personal():
+    """Lista os contatos que o aluno logado já fez com personal trainers."""
+    usuario = _usuario_logado()
+    if not usuario:
+        return jsonify({"erro": "Não autenticado."}), 401
+
+    contatos = (
+        ContatoPersonal.query.filter_by(usuario_id=usuario.id)
+        .order_by(ContatoPersonal.criado_em.desc())
+        .all()
+    )
+
+    return jsonify(
+        [
+            {
+                "id": c.id,
+                "personalTrainer": c.personal_trainer.nome,
+                "objetivo": c.objetivo,
+                "mensagem": c.mensagem,
+                "criadoEm": c.criado_em.isoformat() if c.criado_em else None,
+            }
+            for c in contatos
+        ]
+    ), 200
