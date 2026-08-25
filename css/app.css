@@ -475,6 +475,11 @@ textarea:focus {
   font-weight: 600;
   margin-bottom: 12px;
 }
+.form-hint {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin: -18px 0 18px;
+}
 .form-nav {
   display: flex;
   justify-content: space-between;
@@ -495,6 +500,142 @@ textarea:focus {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+}
+
+/* ============ FILTRO EM PÍLULAS (reaproveitado em produtos.css/
+   trabalhe-conosco.css nas páginas públicas; definido aqui também
+   pois personal-painel.html e admin-dashboard.html só linkam
+   style.css + app.css) ============ */
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 11px 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.filter-btn.is-active {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #fff;
+}
+
+.mensagens-filtro {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mensagens-filtro .filter-btn {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* ============ PAINEL DO PERSONAL: MENSAGENS DOS ALUNOS ============ */
+.mensagem-personal-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.mensagem-personal-card:last-child { margin-bottom: 0; }
+
+.mensagem-personal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.mensagem-personal-nome {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mensagem-personal-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.mensagem-personal-data {
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mensagem-personal-texto {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.mensagem-personal-resposta { margin-top: 4px; }
+
+.resposta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resposta-textarea {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  width: 100%;
+  resize: vertical;
+}
+.resposta-textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.resposta-form .btn { align-self: flex-start; }
+
+.resposta-enviada {
+  background: rgba(76, 175, 80, 0.08);
+  border: 1px solid rgba(76, 175, 80, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.resposta-enviada-label {
+  font-size: 12px;
+  color: #7fd989;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+.resposta-enviada p:last-child {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
 }
 
 /* ============ ADMIN: TREINOS (CRUD) ============ */
@@ -590,6 +731,127 @@ textarea:focus {
   color: var(--accent-2);
 }
 
+/* ============ PERSONAL: LISTA/CRUD (admin) ============ */
+.personal-admin-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.personal-admin-card:last-child { margin-bottom: 0; }
+
+.personal-admin-info .workout-name { margin-bottom: 4px; }
+.personal-admin-info .workout-objective { margin-bottom: 4px; }
+
+.personal-admin-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.personal-admin-actions .btn {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+/* ============ PAINEL DO PERSONAL: MENSAGENS ============ */
+.mensagens-filtro {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mensagens-filtro .filter-btn {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.mensagem-personal-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.mensagem-personal-card:last-child { margin-bottom: 0; }
+
+.mensagem-personal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.mensagem-personal-nome {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mensagem-personal-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.mensagem-personal-data {
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.mensagem-personal-texto {
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.resposta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.resposta-textarea {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  resize: vertical;
+}
+.resposta-textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.resposta-form .btn { align-self: flex-start; }
+
+.resposta-enviada {
+  background: rgba(76, 175, 80, 0.08);
+  border: 1px solid rgba(76, 175, 80, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+.resposta-enviada-label {
+  font-size: 12px;
+  color: #7fd989;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
 @media (max-width: 640px) {
   .auth-card { padding: 28px 20px; }
   .dashboard-grid { grid-template-columns: 1fr; }
@@ -600,5 +862,12 @@ textarea:focus {
   }
   .btn-remove-exercicio {
     justify-self: end;
+  }
+
+  .personal-admin-card {
+    flex-direction: column;
+  }
+  .mensagem-personal-head {
+    flex-direction: column;
   }
 }

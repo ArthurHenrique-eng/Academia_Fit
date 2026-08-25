@@ -11,8 +11,6 @@ def create_app():
 
     db.init_app(app)
 
-    # supports_credentials=True porque o front-end depende de cookie
-    # de sessão (ex: /api/usuario/plano precisa saber quem está logado).
     CORS(app, supports_credentials=True)
 
     from routes.auth import auth_bp
@@ -25,6 +23,8 @@ def create_app():
     from routes.dashboard import dashboard_bp
     from routes.admin import admin_bp
     from routes.admin_treinos import admin_treinos_bp
+    from routes.admin_personal import admin_personal_bp
+    from routes.personal_auth import personal_auth_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(contato_bp, url_prefix="/api")
@@ -36,6 +36,8 @@ def create_app():
     app.register_blueprint(dashboard_bp, url_prefix="/api")
     app.register_blueprint(admin_bp, url_prefix="/api")
     app.register_blueprint(admin_treinos_bp, url_prefix="/api")
+    app.register_blueprint(admin_personal_bp, url_prefix="/api")
+    app.register_blueprint(personal_auth_bp, url_prefix="/api")
 
     @app.get("/api/health")
     def health():

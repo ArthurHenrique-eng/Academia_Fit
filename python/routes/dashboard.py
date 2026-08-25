@@ -7,6 +7,7 @@ from models import (
     EvolucaoFisica,
     PedidoProduto,
     ContatoPersonal,
+    NutricaoMensagem,
 )
 
 dashboard_bp = Blueprint("dashboard", __name__)
@@ -35,10 +36,6 @@ def _classificar_imc(imc: float) -> str:
 
 @dashboard_bp.get("/dashboard")
 def dashboard():
-    """
-    Visão agregada do aluno logado: dados da conta, treinos ativos
-    (com exercícios) e histórico de evolução física.
-    """
     usuario = _usuario_logado()
     if not usuario:
         return jsonify({"erro": "Não autenticado."}), 401
@@ -90,7 +87,6 @@ def dashboard():
 
 @dashboard_bp.post("/evolucao-fisica")
 def registrar_evolucao():
-    """Registra um novo ponto de evolução física para o aluno logado."""
     usuario = _usuario_logado()
     if not usuario:
         return jsonify({"erro": "Não autenticado."}), 401
@@ -125,13 +121,6 @@ def registrar_evolucao():
 
 @dashboard_bp.get("/dashboard/imc")
 def imc():
-    """
-    Calcula o IMC do aluno logado usando a altura salva na conta
-    (usuarios.altura_cm) e o peso mais recente de evolucao_fisica.
-    Também devolve o histórico de IMC calculado ponto a ponto (cada
-    registro de evolução usa a mesma altura atual do usuário, já
-    que o formulário de evolução física não coleta altura).
-    """
     usuario = _usuario_logado()
     if not usuario:
         return jsonify({"erro": "Não autenticado."}), 401
@@ -179,11 +168,6 @@ def imc():
 
 @dashboard_bp.post("/usuario/altura")
 def definir_altura():
-    """
-    Salva/atualiza a altura do aluno logado. Necessário porque nem
-    matricula.html nem o dashboard atual coletam esse dado, e o IMC
-    depende dele.
-    """
     usuario = _usuario_logado()
     if not usuario:
         return jsonify({"erro": "Não autenticado."}), 401
@@ -206,7 +190,6 @@ def definir_altura():
 
 @dashboard_bp.get("/meus-pedidos")
 def meus_pedidos():
-    """Lista os pedidos de produto do aluno logado, mais recentes primeiro."""
     usuario = _usuario_logado()
     if not usuario:
         return jsonify({"erro": "Não autenticado."}), 401
@@ -236,7 +219,12 @@ def meus_pedidos():
 
 @dashboard_bp.get("/meus-contatos-personal")
 def meus_contatos_personal():
-    """Lista os contatos que o aluno logado já fez com personal trainers."""
+    """
+    Lista os contatos que o aluno logado já fez com personal
+    trainers, incluindo a resposta do personal quando já houver uma
+    (campo 'resposta' vem null até o personal responder pelo
+    painel dele).
+    """
     usuario = _usuario_logado()
     if not usuario:
         return jsonify({"erro": "Não autenticado."}), 401
@@ -254,8 +242,35 @@ def meus_contatos_personal():
                 "personalTrainer": c.personal_trainer.nome,
                 "objetivo": c.objetivo,
                 "mensagem": c.mensagem,
+                "resposta": c.resposta,
+                "respondidoEm": c.respondido_em.isoformat() if c.respondido_em else None,
                 "criadoEm": c.criado_em.isoformat() if c.criado_em else None,
             }
             for c in contatos
+        ]
+    ), 200
+
+
+@dashboard_bp.get("/nutricao/historico")
+def historico_nutricao():
+    usuario = _usuario_logado()
+    if not usuario:
+        return jsonify({"erro": "Não autenticado."}), 401
+
+    mensagens = (
+        NutricaoMensagem.query.filter_by(usuario_id=usuario.id)
+        .order_by(NutricaoMensagem.criado_em)
+        .all()
+    )
+
+    return jsonify(
+        [
+            {
+                "id": m.id,
+                "remetente": m.remetente,
+                "mensagem": m.mensagem,
+                "criadoEm": m.criado_em.isoformat() if m.criado_em else None,
+            }
+            for m in mensagens
         ]
     ), 200

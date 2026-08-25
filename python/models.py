@@ -38,14 +38,9 @@ class Usuario(db.Model):
     nome = db.Column(db.String(120), nullable=False)
     cpf = db.Column(db.String(11), unique=True, nullable=False)
     email = db.Column(db.String(150), unique=True, nullable=False)
-    # Nulo até o usuário definir senha — o formulário de matrícula
-    # ainda não coleta esse campo (ver observação no chat).
     senha_hash = db.Column(db.String(255), nullable=True)
     telefone = db.Column(db.String(20))
     data_nascimento = db.Column(db.Date)
-    # Usada para calcular o IMC junto com o peso mais recente de
-    # evolucao_fisica. Nula até o aluno preencher pela primeira vez
-    # na calculadora de IMC do dashboard.
     altura_cm = db.Column(db.Numeric(5, 1), nullable=True)
     genero = db.Column(
         db.Enum("feminino", "masculino", "outro", "nao-informar", name="genero_enum")
@@ -104,6 +99,12 @@ class PersonalTrainer(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     nome = db.Column(db.String(120), nullable=False)
+    # Login próprio do personal trainer. Nulo até o admin cadastrar
+    # as credenciais de acesso (personal criado só com dados
+    # públicos ainda não tem login liberado).
+    login = db.Column(db.String(50), unique=True, nullable=True)
+    email = db.Column(db.String(150), nullable=True)
+    senha_hash = db.Column(db.String(255), nullable=True)
     anos_experiencia = db.Column(db.Integer, nullable=False)
     foco = db.Column(db.String(150), nullable=False)
     avaliacao_media = db.Column(db.Numeric(2, 1), nullable=False, default=5.0)
@@ -128,6 +129,9 @@ class ContatoPersonal(db.Model):
         nullable=False,
     )
     mensagem = db.Column(db.Text, nullable=False)
+    # Resposta do personal trainer, visível pro aluno no dashboard.
+    resposta = db.Column(db.Text, nullable=True)
+    respondido_em = db.Column(db.DateTime, nullable=True)
     criado_em = db.Column(db.DateTime, default=datetime.utcnow)
 
     personal_trainer = db.relationship("PersonalTrainer")

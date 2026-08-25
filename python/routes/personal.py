@@ -11,9 +11,9 @@ OBJETIVOS_VALIDOS = {"musculacao", "perda_peso", "resistencia", "flexibilidade",
 @personal_bp.get("/personal-trainers")
 def listar_personal_trainers():
     """
-    Hoje os 6 personal trainers de personal.html estão hardcoded no
-    HTML. Este endpoint existe pra quando o front-end passar a
-    buscá-los dinamicamente.
+    Vitrine pública de personal trainers ativos. Não expõe login,
+    email nem senha_hash — só os dados que já eram mostrados em
+    personal.html.
     """
     trainers = PersonalTrainer.query.filter_by(ativo=True).order_by(PersonalTrainer.id).all()
     return jsonify(
@@ -33,11 +33,6 @@ def listar_personal_trainers():
 
 @personal_bp.post("/contato-personal")
 def criar_contato_personal():
-    """
-    Payload real que personal.js vai enviar quando o fetch for
-    ativado (hoje está comentado). O form usa os mesmos nomes de
-    campo do HTML: personalName, name, email, phone, objective, message.
-    """
     data = request.get_json(silent=True) or {}
 
     personal_nome = (data.get("personalName") or "").strip()
@@ -67,7 +62,7 @@ def criar_contato_personal():
 
     contato = ContatoPersonal(
         personal_trainer_id=trainer.id,
-        usuario_id=session.get("usuario_id"),  # None se o visitante não estiver logado
+        usuario_id=session.get("usuario_id"),
         nome=nome,
         email=email,
         telefone=telefone,

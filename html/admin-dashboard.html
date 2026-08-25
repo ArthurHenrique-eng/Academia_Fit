@@ -4,12 +4,14 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Painel Admin — AcademiaFit</title>
+
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/app.css">
+  
 </head>
 <body>
 
@@ -33,8 +35,14 @@
         Você precisa <a href="/html/admin-login.html" style="color:var(--accent); font-weight:700;">entrar como administrador</a> pra ver esta página.
       </div>
 
+      <!-- NAVEGAÇÃO PRINCIPAL DO ADMIN -->
+      <div class="dashboard-tabs" id="admin-secoes" hidden>
+        <button class="dashboard-tab is-active" data-secao="alunos" type="button">Alunos</button>
+        <button class="dashboard-tab" data-secao="personal" type="button">Personal Trainers</button>
+      </div>
+
       <!-- VISÃO 1: LISTA DE ALUNOS -->
-      <div id="lista-view" hidden>
+      <div id="lista-view" class="dashboard-tab-panel is-active" data-secao-painel="alunos" hidden>
         <div class="dashboard-head">
           <div>
             <h1 class="dashboard-title">Alunos</h1>
@@ -65,7 +73,36 @@
         </div>
       </div>
 
-      <!-- VISÃO 2: DETALHE DO ALUNO -->
+      <!-- VISÃO 3: PERSONAL TRAINERS (CRUD) -->
+      <div id="personal-view" class="dashboard-tab-panel" data-secao-painel="personal" hidden>
+        <div class="dashboard-head">
+          <div>
+            <h1 class="dashboard-title">Personal Trainers</h1>
+            <p class="dashboard-meta" id="total-personal">—</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="novo-personal-btn" type="button">+ Novo personal</button>
+        </div>
+
+        <div class="dashboard-panel">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Foco</th>
+                <th>Experiência</th>
+                <th>Login</th>
+                <th>Acesso</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="personal-admin-tbody"></tbody>
+          </table>
+          <p class="empty-state" id="personal-admin-empty" hidden>Nenhum personal trainer cadastrado ainda.</p>
+        </div>
+      </div>
+
+      <!-- VISÃO 2: DETALHE DO ALUNO (sub-tela de "alunos", sem botão próprio nas abas) -->
       <div id="detalhe-view" hidden>
         <a href="#" class="admin-back" id="voltar-lista">← Voltar para a lista</a>
 
@@ -111,6 +148,75 @@
 
     </div>
   </section>
+
+  <!-- ============ MODAL: CRIAR / EDITAR PERSONAL TRAINER ============ -->
+  <div class="modal" id="personal-admin-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="personal-admin-modal-close" aria-label="Fechar" type="button">&times;</button>
+      <h2 class="modal-title" id="personal-admin-modal-title">Novo personal trainer</h2>
+      <p class="modal-subtitle">Dados públicos exibidos no site e, opcionalmente, credenciais de acesso ao painel.</p>
+
+      <form id="personal-admin-form" novalidate>
+        <input type="hidden" id="personal-admin-id" value="">
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="personal-admin-nome">Nome</label>
+            <input type="text" id="personal-admin-nome" placeholder="Ex: Carlos Silva" required>
+            <span class="form-error" id="personal-admin-nome-error"></span>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-field">
+            <label for="personal-admin-foco">Foco / especialidade</label>
+            <input type="text" id="personal-admin-foco" placeholder="Ex: Ganho de massa muscular" required>
+            <span class="form-error" id="personal-admin-foco-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="personal-admin-experiencia">Anos de experiência</label>
+            <input type="number" id="personal-admin-experiencia" min="0" placeholder="Ex: 8" required>
+            <span class="form-error" id="personal-admin-experiencia-error"></span>
+          </div>
+        </div>
+
+        <div class="form-row" id="personal-admin-ativo-row" hidden>
+          <label class="form-check">
+            <input type="checkbox" id="personal-admin-ativo" checked>
+            <span>Personal ativo (visível no site e pode acessar o painel)</span>
+          </label>
+        </div>
+
+        <p class="dashboard-subtitle" style="margin-top: 28px;">Acesso ao painel (opcional)</p>
+        <p class="form-hint">Preencha login e senha só se este personal for usar o painel pra responder alunos. Deixe em branco pra cadastrar só os dados públicos por enquanto.</p>
+
+        <div class="form-row form-row-2">
+          <div class="form-field">
+            <label for="personal-admin-login">Login de acesso</label>
+            <input type="text" id="personal-admin-login" placeholder="Ex: carlos.silva" autocomplete="off">
+            <span class="form-error" id="personal-admin-login-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="personal-admin-email">E-mail (opcional)</label>
+            <input type="email" id="personal-admin-email" placeholder="carlos@academiafit.com.br">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="personal-admin-senha" id="personal-admin-senha-label">Senha</label>
+            <input type="password" id="personal-admin-senha" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+            <span class="form-error" id="personal-admin-senha-error"></span>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <span></span>
+          <button type="submit" class="btn btn-primary btn-lg">Salvar personal trainer</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- ============ MODAL: CRIAR / EDITAR TREINO ============ -->
   <div class="modal" id="treino-modal">

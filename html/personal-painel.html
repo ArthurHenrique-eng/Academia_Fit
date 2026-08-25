@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Personal — AcademiaFit</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/html/index.html" class="logo">
+        <span class="logo-mark">A<span class="logo-mark-accent">F</span></span>
+        <span class="logo-text">ACADEMIA<strong>FIT</strong></span>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-primary btn-sm" id="logout-btn">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="dashboard-section">
+    <div class="container">
+
+      <div id="loading-state" class="empty-state">Carregando seu painel...</div>
+      <div id="unauthorized-state" class="empty-state" hidden>
+        Você precisa <a href="/html/personal-login.html" style="color:var(--accent); font-weight:700;">entrar</a> pra ver seu painel.
+      </div>
+
+      <div id="painel-content" hidden>
+        <div class="dashboard-head">
+          <div>
+            <h1 class="dashboard-title" id="personal-nome">—</h1>
+            <p class="dashboard-meta" id="personal-meta">—</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <p class="stat-label">Mensagens recebidas</p>
+            <p class="stat-value" id="stat-total-mensagens">—</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Aguardando resposta</p>
+            <p class="stat-value" id="stat-pendentes">—</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Já respondidas</p>
+            <p class="stat-value" id="stat-respondidas">—</p>
+          </div>
+        </div>
+
+        <div class="dashboard-panel">
+          <div class="panel-head-row">
+            <h2 class="panel-title">Mensagens dos alunos</h2>
+            <div class="mensagens-filtro" id="mensagens-filtro">
+              <button class="filter-btn is-active" data-filtro="todas" type="button">Todas</button>
+              <button class="filter-btn" data-filtro="pendentes" type="button">Pendentes</button>
+              <button class="filter-btn" data-filtro="respondidas" type="button">Respondidas</button>
+            </div>
+          </div>
+
+          <div id="mensagens-list"></div>
+          <p class="empty-state" id="mensagens-empty" hidden>Nenhuma mensagem por aqui ainda.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/personal-painel.js"></script>
+</body>
+</html>
